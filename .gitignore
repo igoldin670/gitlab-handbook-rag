@@ -1,0 +1,9 @@
+# Downloaded by fetch_data.sh
+/data/
+
+# Local environment, database and secrets
+/.venv/
+/.pg/
+.env
+*.log
+__pycache__/
