@@ -1,0 +1,15 @@
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - postgresql
+  - pgvector
+  - pip
+  - pip:
+      # CPU build: avoids a multi-GB CUDA download for a small corpus.
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch
+      - sentence-transformers
+      - psycopg[binary]
+      - pgvector

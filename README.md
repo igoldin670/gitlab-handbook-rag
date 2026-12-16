@@ -18,11 +18,15 @@ The handbook is GitLab's content and is not included in this repo. The script do
 
 ## Get started
 
-Requires `git` and `bash`.
+Requires Linux or macOS, `git` and `conda`. The environment takes about 2 GB.
 
 ```bash
 ./fetch_data.sh
+conda env create -p ./.venv -f environment.yml
+./db.sh start
 ```
+
+Postgres runs from inside the project folder and opens no network port. Stop it with `./db.sh stop`.
 
 ## Stages
 
