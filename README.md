@@ -35,7 +35,7 @@ Postgres runs from inside the project folder and opens no network port. Stop it 
 | 0. Repo | Pinned data download | Done |
 | 1. Basic search | Chunking, embeddings, Postgres with pgvector | Next |
 | 2. Test set | 50 questions with known answers, 15 held back until the end | |
-| 3. Better search | Path labels, keyword search, reranking, country filter | |
+| 3. Better search | Path labels, keyword search, reranking, country filter, embedding model comparison | |
 | 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | |
 | 5. App | Chat page showing sources and retrieved chunks | |
 | 6. Results | Scores, failure analysis and demo | |
