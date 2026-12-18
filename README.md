@@ -2,9 +2,67 @@
 
 Ask questions about GitLab's pay, benefits and time-off policies, and get answers that cite the page they came from.
 
-This is a learning project. Retrieval is built without a RAG framework, and changes to it are measured against a fixed set of questions.
+I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change will be measured against a fixed set of test questions.
 
-**Status:** stage 0. The data download works. Search and answers are not built yet.
+**Status:** stage 1 of 6. Search by meaning works across all 29 pages. Answers are not built yet.
+
+## Progress
+
+| Stage | What it adds | Status |
+|---|---|---|
+| 0. Repo | Pinned data download | ✅ Done |
+| 1. Basic search | Chunking, embeddings, Postgres with pgvector | 🔨 In progress |
+| 2. Test set | 50 questions with known answers, 15 held back until the end | Next |
+| 3. Better search | Keyword search, reranking, country filter, embedding model comparison | |
+| 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | |
+| 5. App | Chat page showing sources and retrieved chunks | |
+| 6. Results | Scores, failure analysis and demo | |
+
+## How it works so far
+
+```mermaid
+flowchart LR
+    A[29 handbook pages] --> B[Split by heading<br>and summary title]
+    B --> C[951 chunks<br>under 512 tokens]
+    C --> D[Embedding model<br>384 numbers each]
+    D --> E[(Postgres<br>+ pgvector)]
+    Q[Question] --> F[Embedding model]
+    F --> G[Find the 5<br>closest chunks]
+    E --> G
+```
+
+1. **Chunking** ([chunking.py](chunking.py)): each page is split at its headings and at the titles of its collapsible blocks. Every chunk keeps the path of titles above it, such as `GitLab Ireland Ltd > Health & Wellbeing > Eye Care`, so the country and topic become part of its meaning. Sections longer than the model's 512-token limit are split on line boundaries. Otherwise the model would silently ignore their ends.
+2. **Embedding:** each chunk becomes 384 numbers that represent its meaning. Chunks on similar topics get similar numbers.
+3. **Storage** ([ingest.py](ingest.py)): chunks and their numbers are saved in Postgres. Each page is stored with a hash of its text, so running ingest again only re-indexes pages that changed, and removes the chunks of deleted pages. Changing the chunking code re-indexes everything.
+4. **Search** ([search.py](search.py)): the question is turned into numbers the same way, and Postgres returns the chunks closest to it.
+
+### Example
+
+```text
+$ python search.py "Can I get money for new glasses in Ireland?"
+0.705  GitLab Ireland Ltd > Health & Wellbeing > Eye Care > Coverage & Key Features
+0.676  GitLab Ireland Ltd > Health & Wellbeing > Eye Care > How to Claim
+0.658  GitLab BV (Netherlands) Benefits > Health & Wellbeing > Vision Reimbursement
+0.635  GitLab Ireland Ltd > Commuter Benefits > Bike to Work & Tax Saver Schemes > Important Details
+0.628  GitLab Ireland Ltd > Financial Security > Pension Plan > How to Enroll or Change Your Contributions
+```
+
+The score is how close in meaning each chunk is to the question, where 1 would be identical. (Each result also prints its source file, left out here.)
+
+### A known failure
+
+For *"How many weeks of maternity leave do I get in the UK?"*, the top results are from the Netherlands, Belgium, Denmark and Singapore. The UK chunk with the answer is 8th. Embeddings treat countries as similar to each other, so the topic outweighs the country. This will become a test question in stage 2, and stage 3 will try keyword search and a country filter to fix it.
+
+## What it uses
+
+| Part | Tool | Why |
+|---|---|---|
+| Language | Python 3.12 | |
+| Embeddings | [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5) via `sentence-transformers` | Small, free, and runs on a laptop CPU |
+| Vector database | PostgreSQL 18 + [pgvector](https://github.com/pgvector/pgvector) | A normal database many companies already run, with vector search added |
+| Environment | conda | Installs Python, Postgres and pgvector together, without admin rights |
+| Exploration | Jupyter notebook ([stage1.ipynb](stage1.ipynb)) | Each step was tried here before it became a script |
+| Answers (stage 4) | Claude API | Planned |
 
 ## The data
 
@@ -18,24 +76,29 @@ The handbook is GitLab's content and is not included in this repo. The script do
 
 ## Get started
 
-Requires Linux or macOS, `git` and `conda`. The environment takes about 2 GB.
+Tested on Linux. Needs `git` and `conda`. The environment takes about 2 GB.
 
 ```bash
 ./fetch_data.sh
 conda env create -p ./.venv -f environment.yml
+conda activate ./.venv
 ./db.sh start
+python ingest.py
+python search.py "Can I get money for new glasses in Ireland?"
 ```
 
-Postgres runs from inside the project folder and opens no network port. Stop it with `./db.sh stop`.
+The first `ingest.py` run takes about a minute. Later runs skip unchanged pages and finish in a few seconds. Postgres runs from inside the project folder and opens no network port. Stop it with `./db.sh stop`.
 
-## Stages
+Run the tests with `python test_ingest.py`. They use a temporary database schema and leave nothing behind.
 
-| Stage | What it adds | Status |
-|---|---|---|
-| 0. Repo | Pinned data download | Done |
-| 1. Basic search | Chunking, embeddings, Postgres with pgvector | Next |
-| 2. Test set | 50 questions with known answers, 15 held back until the end | |
-| 3. Better search | Path labels, keyword search, reranking, country filter, embedding model comparison | |
-| 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | |
-| 5. App | Chat page showing sources and retrieved chunks | |
-| 6. Results | Scores, failure analysis and demo | |
+## Files
+
+| File | What it does |
+|---|---|
+| [fetch_data.sh](fetch_data.sh) | Downloads the 29 handbook pages at a fixed commit |
+| [db.sh](db.sh) | Starts and stops the project's own Postgres |
+| [chunking.py](chunking.py) | Splits a page into chunks |
+| [ingest.py](ingest.py) | Embeds the chunks and saves them, skipping unchanged pages |
+| [search.py](search.py) | Prints the 5 closest chunks for a question |
+| [test_ingest.py](test_ingest.py) | Tests for chunking, re-indexing and search |
+| [stage1.ipynb](stage1.ipynb) | The notebook where stage 1 was built step by step |
