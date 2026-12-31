@@ -2,14 +2,22 @@
 
 import sys
 
+from countries import countries_in
 from ingest import connect, load_model
+
+# A question that names countries skips chunks about other countries. Company-wide chunks always stay.
+COUNTRY_FILTER = "(%(countries)s::text[] = '{}' OR countries = '{}' OR countries && %(countries)s::text[])"
 
 
 def search(db, model, question, top=5):
     vector = model.encode(question, normalize_embeddings=True)
     return db.execute(
-        "SELECT 1 - (embedding <=> %s), path, title, body FROM page_chunks ORDER BY embedding <=> %s LIMIT %s",
-        (vector, vector, top),
+        f"""
+        SELECT 1 - (embedding <=> %(vector)s), path, title, body FROM page_chunks
+        WHERE {COUNTRY_FILTER}
+        ORDER BY embedding <=> %(vector)s LIMIT %(top)s
+        """,
+        {"vector": vector, "countries": sorted(countries_in(question)), "top": top},
     ).fetchall()
 
 
