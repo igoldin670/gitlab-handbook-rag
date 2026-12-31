@@ -4,7 +4,7 @@ Ask questions about GitLab's pay, benefits and time-off policies, and get answer
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change will be measured against a fixed set of test questions.
 
-**Status:** stage 1 of 6 is done. Search by meaning works across all 29 pages. Answers are not built yet.
+**Status:** stage 2 of 6 is done. Search by meaning works across all 29 pages and finds the right text for 74% of practice questions. Answers are not built yet.
 
 ## Progress
 
@@ -12,8 +12,8 @@ I'm building this to learn how retrieval-augmented generation (RAG) works from t
 |---|---|---|
 | 0. Repo | Pinned data download | ✅ Done |
 | 1. Basic search | Chunking, embeddings, Postgres with pgvector | ✅ Done |
-| 2. Test set | 50 questions with known answers, 15 held back until the end | Next |
-| 3. Better search | Keyword search, reranking, country filter, embedding model comparison | |
+| 2. Test set | 50 questions with known answers, 15 held back until the end | ✅ Done |
+| 3. Better search | Keyword search, reranking, country filter, embedding model comparison | Next |
 | 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | |
 | 5. App | Chat page showing sources and retrieved chunks | |
 | 6. Results | Scores, failure analysis and demo | |
@@ -49,9 +49,24 @@ $ python search.py "Can I get money for new glasses in Ireland?"
 
 The score is how close in meaning each chunk is to the question, where 1 would be identical. (Each result also prints its source file, left out here.)
 
+## Results
+
+How often the right chunk is in the top 5 results (recall@5) on the practice questions:
+
+| Version | Simple | Country | Table | Multi-page | Total |
+|---|---|---|---|---|---|
+| Stage 1: search by meaning only | 8 of 11 | 8 of 9 | 4 of 5 | 3 of 6 | **23 of 31 (74%)** |
+
+- A multi-page question only counts if every chunk it needs is in the top 5.
+- Four more practice questions can't be answered from the handbook. They are for stage 4, to test whether the system says "I don't know".
+- 15 questions are held back in `questions_final.toml` and will be scored once, at the end. They show whether improvements work on questions the search was never adjusted for.
+- With 31 questions, each one is worth about 3 points, so small differences between versions may be chance.
+
+**How the questions were made:** AI models drafted them from the handbook pages without using the search. Every answer was then checked against its page in a separate AI review, and I checked a sample by hand.
+
 ### A known failure
 
-For *"How many weeks of maternity leave do I get in the UK?"*, the top results are from the Netherlands, Belgium, Denmark and Singapore. The UK chunk with the answer is 8th. Embeddings treat countries as similar to each other, so the topic outweighs the country. This will become a test question in stage 2, and stage 3 will try keyword search and a country filter to fix it.
+For *"How many weeks of maternity leave do I get in the UK?"*, the top results are from the Netherlands, Belgium, Denmark and Singapore. The UK chunk with the answer is 9th. Embeddings treat countries as similar to each other, so the topic outweighs the country. It is now one of the test questions, and stage 3 will try keyword search and a country filter to fix it.
 
 ## What it uses
 
@@ -89,7 +104,9 @@ python search.py "Can I get money for new glasses in Ireland?"
 
 The first `ingest.py` run takes about a minute. Later runs skip unchanged pages and finish in a few seconds. Postgres runs from inside the project folder and opens no network port. Stop it with `./db.sh stop`.
 
-Run the tests with `python test_ingest.py`. They use a temporary database schema and leave nothing behind.
+Score the search with `python score.py`.
+
+Run the tests with `python test_ingest.py` and `python test_score.py`. They leave nothing behind in the database.
 
 ## Files
 
@@ -101,4 +118,8 @@ Run the tests with `python test_ingest.py`. They use a temporary database schema
 | [ingest.py](ingest.py) | Embeds the chunks and saves them, skipping unchanged pages |
 | [search.py](search.py) | Prints the 5 closest chunks for a question |
 | [test_ingest.py](test_ingest.py) | Tests for chunking, re-indexing and search |
+| [questions.toml](questions.toml) | 35 practice questions with answers and sources |
+| [questions_final.toml](questions_final.toml) | 15 held-back questions, scored once at the end |
+| [score.py](score.py) | Scores search against the questions |
+| [test_score.py](test_score.py) | Tests for the scoring rules |
 | [stage1.ipynb](stage1.ipynb) | The notebook where stage 1 was built step by step |
