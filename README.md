@@ -6,30 +6,16 @@ I'm building this to learn how retrieval-augmented generation (RAG) works from t
 
 **Status:** stage 3 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. Answers are not built yet.
 
-## Progress
-
-| Stage | What it adds | Status |
-|---|---|---|
-| 0. Repo | Pinned data download | ✅ Done |
-| 1. Basic search | Chunking, embeddings, Postgres with pgvector | ✅ Done |
-| 2. Test set | 50 questions with known answers, 15 held back until the end | ✅ Done |
-| 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
-| 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | Next |
-| 5. App | Chat page showing sources and retrieved chunks | |
-| 6. Results | Scores, failure analysis and demo | |
-
 ## How it works so far
 
-```mermaid
-flowchart LR
-    A[29 handbook pages] --> B[Split by heading<br>and summary title]
-    B --> C[951 chunks<br>under 512 tokens]
-    C --> D[Embedding model<br>384 numbers each]
-    D --> E[(Postgres<br>+ pgvector)]
-    Q[Question] --> F[Embedding model]
-    F --> G[Find the 5<br>closest chunks]
-    E --> G
-```
+RAG means **finding the right text first, then giving it to a language model to answer from**. Here is what happens to one real question:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
+  <img src="assets/how-it-works-light.svg" alt="How it works. Once, before anyone asks: read 29 pages, split them into 951 chunks, turn each chunk into 384 numbers, and save them in Postgres. Every time someone asks: turn the question into numbers, keep only chunks about the country it names, and find the 5 closest. Next, in stage 4, Claude will write the answer." width="100%">
+</picture>
+
+The numbers in steps 3 and 6 are the real first six for this question and the chunk that answers it. The map in step 8 is a sketch, because the real one has 384 dimensions instead of 2.
 
 1. **Chunking** ([chunking.py](chunking.py)): each page is split at its headings and at the titles of its collapsible blocks. Every chunk keeps the path of titles above it, such as `GitLab Ireland Ltd > Health & Wellbeing > Eye Care`, so the country and topic become part of its meaning. Sections longer than the model's 512-token limit are split on line boundaries. Otherwise the model would silently ignore their ends.
 2. **Embedding:** each chunk becomes 384 numbers that represent its meaning. Chunks on similar topics get similar numbers.
@@ -48,6 +34,18 @@ $ python search.py "Can I get money for new glasses in Ireland?"
 ```
 
 The score is how close in meaning each chunk is to the question, where 1 would be identical. (Each result also prints its source file, left out here.)
+
+## Progress
+
+| Stage | What it adds | Status |
+|---|---|---|
+| 0. Repo | Pinned data download | ✅ Done |
+| 1. Basic search | Chunking, embeddings, Postgres with pgvector | ✅ Done |
+| 2. Test set | 50 questions with known answers, 15 held back until the end | ✅ Done |
+| 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
+| 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | Next |
+| 5. App | Chat page showing sources and retrieved chunks | |
+| 6. Results | Scores, failure analysis and demo | |
 
 ## Results
 
@@ -69,6 +67,11 @@ How often the right chunk is in the top 5 results (recall@5) on the practice que
 
 Each idea was scored on the same questions, one at a time:
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stage-3-scores-dark.svg">
+  <img src="assets/stage-3-scores-light.svg" alt="Bar chart of questions found, out of 31. Meaning only: 23. The country filter: 27, the version that was kept. The table below has every score." width="100%">
+</picture>
+
 | Search | Found | Kept? |
 |---|---|---|
 | Meaning only | 23 of 31 | |
@@ -81,6 +84,11 @@ Each idea was scored on the same questions, one at a time:
 | Country filter + a larger embedding model | 26 | No |
 
 The most common failure was the right topic in the wrong country. "How many weeks of maternity leave do I get in the UK?" returned the Netherlands first and the UK 9th, because embeddings treat countries as similar to each other. Each chunk is now stored with the countries it is about, and a question that names countries skips chunks about other ones. The UK answer is now first.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/country-filter-dark.svg">
+  <img src="assets/country-filter-light.svg" alt="For the UK maternity question, the top 5 used to be the Netherlands, Belgium, Denmark and Singapore twice, with the UK answer 9th. With the country filter, the UK answer is 1st." width="100%">
+</picture>
 
 **Limits:**
 
@@ -147,4 +155,5 @@ Run the tests with `python test_ingest.py` and `python test_score.py`. They leav
 | [score.py](score.py) | Scores search against the questions |
 | [test_score.py](test_score.py) | Tests for the scoring rules |
 | [keyword_try.py](keyword_try.py), [hybrid_try.py](hybrid_try.py), [rerank_try.py](rerank_try.py), [embedding_try.py](embedding_try.py) | Stage 3 experiments that were not kept |
+| [assets/make_visuals.py](assets/make_visuals.py) | Draws the pictures in this README |
 | [stage1.ipynb](stage1.ipynb) | The notebook where stage 1 was built step by step |

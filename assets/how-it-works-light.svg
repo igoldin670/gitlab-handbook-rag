@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 550" width="960" height="550" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How the search works, following one question: how many weeks of maternity leave do I get in the UK?">
+<title>How the search works, following one question: how many weeks of maternity leave do I get in the UK?</title>
+<style>@media (prefers-reduced-motion: no-preference) {.flow { stroke-dasharray: 5 7; animation: flow 1.1s linear infinite; }.ping { animation: ping 2.4s ease-out infinite; }@keyframes flow { to { stroke-dashoffset: -12; } }@keyframes ping { 0% { r: 6px; opacity: .8; } 80%, 100% { r: 26px; opacity: 0; } }}</style>
+<text x="4" y="24" fill="#59636e" font-size="13" font-weight="700" text-anchor="start" letter-spacing=".6">ONCE, BEFORE ANYONE ASKS</text>
+<rect x="4" y="40" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="25" cy="64" r="11" fill="#257de0" />
+<text x="25" y="69" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >1</text>
+<text x="43" y="69" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Read pages</text>
+<text x="88.0" y="221" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >29 GitLab</text>
+<text x="88.0" y="239" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >HR pages</text>
+<rect x="73" y="90" width="54" height="72" rx="5" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<rect x="62" y="97" width="54" height="72" rx="5" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<rect x="51" y="104" width="54" height="72" rx="5" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<rect x="61" y="116" width="34" height="4" rx="2" fill="#257de0" stroke="none" />
+<rect x="61" y="127" width="26" height="4" rx="2" fill="#c2c8ce" stroke="none" />
+<rect x="61" y="138" width="34" height="4" rx="2" fill="#c2c8ce" stroke="none" />
+<rect x="61" y="149" width="34" height="4" rx="2" fill="#c2c8ce" stroke="none" />
+<rect x="61" y="160" width="20" height="4" rx="2" fill="#c2c8ce" stroke="none" />
+<rect x="200" y="40" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="221" cy="64" r="11" fill="#257de0" />
+<text x="221" y="69" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >2</text>
+<text x="239" y="69" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Split up</text>
+<text x="284.0" y="221" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >951 chunks, each</text>
+<text x="284.0" y="239" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >with its page path</text>
+<rect x="214" y="90" width="140" height="30" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="284.0" y="110" fill="#59636e" font-size="13" font-weight="400" text-anchor="middle" >Ireland &gt; Eye Care</text>
+<rect x="214" y="127" width="140" height="30" rx="6" fill="#e3effc" stroke="#257de0" stroke-width="1.5"/>
+<text x="284.0" y="147" fill="#191919" font-size="13" font-weight="600" text-anchor="middle" >UK &gt; Maternity</text>
+<rect x="214" y="164" width="140" height="30" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="284.0" y="184" fill="#59636e" font-size="13" font-weight="400" text-anchor="middle" >Japan &gt; Pension</text>
+<rect x="396" y="40" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="417" cy="64" r="11" fill="#257de0" />
+<text x="417" y="69" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >3</text>
+<text x="435" y="69" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Make numbers</text>
+<text x="480.0" y="221" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >Similar meanings get</text>
+<text x="480.0" y="239" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >similar numbers</text>
+<rect x="410" y="90" width="140" height="104" rx="8" fill="#e3effc" stroke="#257de0" stroke-width="1.5"/>
+<text x="449" y="115" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.034</text>
+<text x="511" y="115" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.027</text>
+<text x="449" y="137" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.023</text>
+<text x="511" y="137" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.024</text>
+<text x="449" y="159" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >.026</text>
+<text x="511" y="159" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >.013</text>
+<text x="480.0" y="183" fill="#59636e" font-size="12.5" font-weight="400" text-anchor="middle" >... 384 in all</text>
+<rect x="592" y="40" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="613" cy="64" r="11" fill="#257de0" />
+<text x="613" y="69" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >4</text>
+<text x="631" y="69" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Save them</text>
+<text x="676.0" y="221" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >Postgres keeps text,</text>
+<text x="676.0" y="239" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >numbers and country</text>
+<path d="M634.0 102 v74 a42 13 0 0 0 84 0 v-74" fill="#e3effc" stroke="#257de0" stroke-width="2"/>
+<ellipse cx="676.0" cy="102" rx="42" ry="13" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<path d="M634.0 127 a42 13 0 0 0 84 0" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M634.0 152 a42 13 0 0 0 84 0" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M176 147.0 L196 147.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M190 142.0 L196 147.0 L190 152.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M372 147.0 L392 147.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M386 142.0 L392 147.0 L386 152.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M568 147.0 L588 147.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M582 142.0 L588 147.0 L582 152.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="794" y="102" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Follow the colors</text>
+<circle cx="801" cy="126" r="6" fill="#257de0" />
+<text x="818" y="131" fill="#59636e" font-size="14" font-weight="400" text-anchor="start" >The handbook</text>
+<circle cx="801" cy="152" r="6" fill="#f47230" />
+<text x="818" y="157" fill="#59636e" font-size="14" font-weight="400" text-anchor="start" >The question</text>
+<rect x="794" y="171" width="14" height="14" rx="3" fill="none" stroke="#59636e" stroke-dasharray="3 2.5" stroke-width="1.5"/>
+<text x="818" y="183" fill="#59636e" font-size="14" font-weight="400" text-anchor="start" >Not built yet</text>
+<text x="4" y="314" fill="#59636e" font-size="13" font-weight="700" text-anchor="start" letter-spacing=".6">EVERY TIME SOMEONE ASKS</text>
+<rect x="4" y="330" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="25" cy="354" r="11" fill="#f47230" />
+<text x="25" y="359" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >5</text>
+<text x="43" y="359" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Ask</text>
+<text x="88.0" y="511" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >In everyday words,</text>
+<text x="88.0" y="529" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >not the page&#x27;s</text>
+<path d="M26 380 h124 a8 8 0 0 1 8 8 v78 a8 8 0 0 1 -8 8 h-94 l-14 13 v-13 h-16 a8 8 0 0 1 -8 -8 v-78 a8 8 0 0 1 8 -8 z" fill="#fdeade" stroke="#f47230" stroke-width="1.5"/>
+<text x="88" y="403.0" fill="#191919" font-size="13.5" font-weight="400" text-anchor="middle" >How many weeks</text>
+<text x="88" y="421.5" fill="#191919" font-size="13.5" font-weight="400" text-anchor="middle" >of maternity</text>
+<text x="88" y="440.0" fill="#191919" font-size="13.5" font-weight="400" text-anchor="middle" >leave do I get</text>
+<text x="88" y="458.5" fill="#191919" font-size="13.5" font-weight="600" text-anchor="middle" >in the UK?</text>
+<rect x="200" y="330" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="221" cy="354" r="11" fill="#f47230" />
+<text x="221" y="359" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >6</text>
+<text x="239" y="359" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Make numbers</text>
+<text x="284.0" y="511" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >Same model, so the</text>
+<text x="284.0" y="529" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >two can be compared</text>
+<rect x="214" y="380" width="140" height="104" rx="8" fill="#fdeade" stroke="#f47230" stroke-width="1.5"/>
+<text x="253" y="405" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.041</text>
+<text x="315" y="405" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.058</text>
+<text x="253" y="427" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.007</text>
+<text x="315" y="427" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >-.016</text>
+<text x="253" y="449" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >.052</text>
+<text x="315" y="449" fill="#191919" font-size="13" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" >.012</text>
+<text x="284.0" y="473" fill="#59636e" font-size="12.5" font-weight="400" text-anchor="middle" >... 384 in all</text>
+<rect x="396" y="330" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="417" cy="354" r="11" fill="#f47230" />
+<text x="417" y="359" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >7</text>
+<text x="435" y="359" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Filter</text>
+<text x="480.0" y="511" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >UK is named, so 951</text>
+<text x="480.0" y="529" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >chunks become 381</text>
+<rect x="410" y="378.0" width="140" height="23" rx="6" fill="#e2f5e5" stroke="#0a7f1c" stroke-width="1.5"/>
+<path d="M420 390.0 l4 4 l7 -8" fill="none" stroke="#0a7f1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="440" y="394.5" fill="#191919" font-size="13" font-weight="600" text-anchor="start" >UK</text>
+<rect x="410" y="405.5" width="140" height="23" rx="6" fill="#e2f5e5" stroke="#0a7f1c" stroke-width="1.5"/>
+<path d="M420 417.5 l4 4 l7 -8" fill="none" stroke="#0a7f1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="440" y="422.0" fill="#191919" font-size="13" font-weight="600" text-anchor="start" >Company-wide</text>
+<rect x="410" y="433.0" width="140" height="23" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M421 441.0 l8 8 m0 -8 l-8 8" fill="none" stroke="#59636e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="440" y="449.5" fill="#59636e" font-size="13" font-weight="400" text-anchor="start" >Netherlands</text>
+<rect x="410" y="460.5" width="140" height="23" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M421 468.5 l8 8 m0 -8 l-8 8" fill="none" stroke="#59636e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="440" y="477.0" fill="#59636e" font-size="13" font-weight="400" text-anchor="start" >Belgium</text>
+<rect x="592" y="330" width="168" height="214" rx="10" fill="#f6f8fa" stroke="#d1d9e0" />
+<circle cx="613" cy="354" r="11" fill="#f47230" />
+<text x="613" y="359" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >8</text>
+<text x="631" y="359" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Find the top 5</text>
+<text x="676.0" y="511" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >The closest meanings.</text>
+<text x="676.0" y="529" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >UK maternity is 1st</text>
+<rect x="606" y="378" width="140" height="110" rx="8" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<circle cx="618" cy="392" r="4" fill="#c2c8ce" />
+<circle cx="722" cy="394" r="4" fill="#c2c8ce" />
+<circle cx="728" cy="466" r="4" fill="#c2c8ce" />
+<circle cx="616" cy="472" r="4" fill="#c2c8ce" />
+<circle cx="650" cy="388" r="4" fill="#c2c8ce" />
+<circle cx="612" cy="436" r="4" fill="#c2c8ce" />
+<circle cx="696" cy="478" r="4" fill="#c2c8ce" />
+<path d="M672 432 L685 419" fill="none" stroke="#f47230" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M672 432 L651 418" fill="none" stroke="#f47230" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M672 432 L698 444" fill="none" stroke="#f47230" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M672 432 L656 453" fill="none" stroke="#f47230" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M672 432 L679 459" fill="none" stroke="#f47230" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<circle class="ping" cx="672" cy="432" r="6" fill="none" stroke="#f47230" stroke-width="1.5" opacity="0"/>
+<circle cx="685" cy="419" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="651" cy="418" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="698" cy="444" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="656" cy="453" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="679" cy="459" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="672" cy="432" r="6.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="788" y="330" width="168" height="214" rx="10" fill="none" stroke="#c2c8ce" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="809" cy="354" r="11" fill="#59636e" />
+<text x="809" y="359" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" >9</text>
+<text x="827" y="359" fill="#191919" font-size="14" font-weight="650" text-anchor="start" >Answer</text>
+<text x="872.0" y="511" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >Claude will reply and</text>
+<text x="872.0" y="529" fill="#59636e" font-size="13.5" font-weight="400" text-anchor="middle" >name its sources</text>
+<rect x="802" y="380" width="140" height="104" rx="8" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<rect x="816" y="396" width="112" height="5" rx="2.5" fill="#c2c8ce" stroke="none" />
+<rect x="816" y="409" width="98" height="5" rx="2.5" fill="#c2c8ce" stroke="none" />
+<rect x="816" y="422" width="106" height="5" rx="2.5" fill="#c2c8ce" stroke="none" />
+<rect x="816" y="435" width="60" height="5" rx="2.5" fill="#c2c8ce" stroke="none" />
+<rect x="814" y="450" width="116" height="23" rx="11.5" fill="#f6f8fa" stroke="#d1d9e0" />
+<text x="872" y="466" fill="#191919" font-size="13" font-weight="600" text-anchor="middle" >Stage 4: next</text>
+<path d="M176 437.0 L196 437.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M190 432.0 L196 437.0 L190 442.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M372 437.0 L392 437.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M386 432.0 L392 437.0 L386 442.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M568 437.0 L588 437.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M582 432.0 L588 437.0 L582 442.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M764 437.0 L784 437.0" fill="none" stroke="#59636e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M778 432.0 L784 437.0 L778 442.0" fill="none" stroke="#59636e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M676.0 258 V272 q0 8 -8 8 H488.0 q-8 0 -8 8 V326" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+<path d="M475.0 320 L480.0 326 L485.0 320" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
