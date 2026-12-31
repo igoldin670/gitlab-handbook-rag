@@ -4,7 +4,7 @@ Ask questions about GitLab's pay, benefits and time-off policies, and get answer
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change will be measured against a fixed set of test questions.
 
-**Status:** stage 3 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. Answers now work with a small model on my laptop, but are not scored yet.
+**Status:** stage 3 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. A small model on my laptop then answers 27 of the 35 practice questions correctly (77%), as graded by a stronger model.
 
 ## How it works so far
 
@@ -142,7 +142,7 @@ To get written answers, install [llama.cpp](https://github.com/ggml-org/llama.cp
 python answer.py "How much can I claim for computer glasses in Ireland?"
 ```
 
-Score the search with `python score.py`.
+Score the search with `python score.py`, and the written answers with `python score_answers.py`. The second one needs the model running and the [Codex CLI](https://github.com/openai/codex) signed in, because GPT-6.1 Terra does the grading.
 
 Run the tests with `python test_ingest.py`, `python test_score.py` and `python test_answer.py`. They leave nothing behind in the database.
 
@@ -163,6 +163,8 @@ Run the tests with `python test_ingest.py`, `python test_score.py` and `python t
 | [questions.toml](questions.toml) | 35 practice questions with answers and sources |
 | [questions_final.toml](questions_final.toml) | 15 held-back questions, scored once at the end |
 | [score.py](score.py) | Scores search against the questions |
+| [score_answers.py](score_answers.py) | Scores the written answers, using a stronger model as the grader |
+| [answers.json](answers.json) | Every answer and grade from the latest run |
 | [test_score.py](test_score.py) | Tests for the scoring rules |
 | [keyword_try.py](keyword_try.py), [hybrid_try.py](hybrid_try.py), [rerank_try.py](rerank_try.py), [embedding_try.py](embedding_try.py) | Stage 3 experiments that were not kept |
 | [assets/make_visuals.py](assets/make_visuals.py) | Draws the pictures in this README |
