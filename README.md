@@ -95,9 +95,23 @@ The most common failure was the right topic in the wrong country. "How many week
 - The filter was built after looking at these failures, so 27 may be optimistic. The held-back questions will show whether it is.
 - It only helps when the question names a country.
 
+### What I tried in stage 4
+
+Better search doesn't always mean better answers. Each version answered all 35 practice questions, and the grader marked each set three times:
+
+| Version | Text found | Answers right |
+|---|---|---|
+| **5 chunks from the question (kept)** | 27 of 31 | 27, 27, 28 of 35 |
+| 5 chunks from a rewritten question | 28 | 25, 26, 24 |
+| 5 chunks from each | 29 | 27, 27, 28 |
+| 10 chunks from the question | 28 | 26, 27, 29 |
+| Rule: "facts first, conclusion last" | 27 | 28 to 29 (four gradings) |
+
+Rewriting turns "covering my manager's job" into "temporary manager coverage" and finds the bonus formula, but the small model then makes new mistakes with the extra text.
+
 ### A known failure
 
-Three of the four remaining misses use different words from the handbook. "How much extra do I get paid for covering my manager's job?" doesn't find the section on "interim roles". Neither keyword search nor the larger embedding model fixed these.
+Three of the four remaining misses use different words from the handbook. "How much extra do I get paid for covering my manager's job?" doesn't find the section on "interim roles". Neither keyword search nor the larger embedding model fixed these. Rewriting the question first fixes this one, but not the other two.
 
 ## What it uses
 
@@ -167,5 +181,6 @@ Run the tests with `python test_ingest.py`, `python test_score.py` and `python t
 | [answers.json](answers.json) | Every answer and grade from the latest run |
 | [test_score.py](test_score.py) | Tests for the scoring rules |
 | [keyword_try.py](keyword_try.py), [hybrid_try.py](hybrid_try.py), [rerank_try.py](rerank_try.py), [embedding_try.py](embedding_try.py) | Stage 3 experiments that were not kept |
+| [rewrite_try.py](rewrite_try.py) | Stage 4 experiment: rewriting the question before searching |
 | [assets/make_visuals.py](assets/make_visuals.py) | Draws the pictures in this README |
 | [stage1.ipynb](stage1.ipynb) | The notebook where stage 1 was built step by step |

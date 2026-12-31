@@ -24,10 +24,10 @@ def build_prompt(question, chunks):
     return f"{sources}\n\nQuestion: {question}"
 
 
-def ask_model(prompt):
+def ask_model(prompt, rules=RULES):
     request = {
-        "messages": [{"role": "system", "content": RULES}, {"role": "user", "content": prompt}],
-        "temperature": 0,  # Always pick the likeliest word, so the same question gets the same answer.
+        "messages": [{"role": "system", "content": rules}, {"role": "user", "content": prompt}],
+        "temperature": 0,  # Always pick the likeliest word. Answers can still vary slightly between runs.
         "max_tokens": 500,
         "chat_template_kwargs": {"enable_thinking": False},
     }

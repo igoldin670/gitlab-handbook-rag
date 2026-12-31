@@ -11,4 +11,5 @@ model=$(.venv/bin/hf download unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-Q4_K_M.gguf \
 gpu=$(llama-server --list-devices 2>/dev/null | grep -m1 NVIDIA | cut -d: -f1 | tr -d ' ' || true)
 
 echo "Starting. Ready when it says 'server is listening'."
-exec llama-server -m "$model" ${gpu:+--device "$gpu"} -c 8192 -np 1 --host 127.0.0.1 --port 8080
+# By default it saves up to 8 GB of old prompts in memory, enough to crash a 16 GB laptop.
+exec llama-server -m "$model" ${gpu:+--device "$gpu"} -c 8192 -np 1 --cache-ram 0 --ctx-checkpoints 1 --host 127.0.0.1 --port 8080
