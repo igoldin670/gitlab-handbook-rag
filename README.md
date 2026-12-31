@@ -4,14 +4,14 @@ Ask questions about GitLab's pay, benefits and time-off policies, and get answer
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change will be measured against a fixed set of test questions.
 
-**Status:** stage 1 of 6. Search by meaning works across all 29 pages. Answers are not built yet.
+**Status:** stage 1 of 6 is done. Search by meaning works across all 29 pages. Answers are not built yet.
 
 ## Progress
 
 | Stage | What it adds | Status |
 |---|---|---|
 | 0. Repo | Pinned data download | ✅ Done |
-| 1. Basic search | Chunking, embeddings, Postgres with pgvector | 🔨 In progress |
+| 1. Basic search | Chunking, embeddings, Postgres with pgvector | ✅ Done |
 | 2. Test set | 50 questions with known answers, 15 held back until the end | Next |
 | 3. Better search | Keyword search, reranking, country filter, embedding model comparison | |
 | 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | |
