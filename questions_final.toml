@@ -1,0 +1,92 @@
+# The final exam: 15 held-back questions. Don't open or score them until stage 6.
+# Same format as questions.toml.
+
+[[question]]
+ask = "If I use Modern Health for therapy, will GitLab know?"
+type = "simple"
+source = ["Modern Health > Contact Information"]
+answer = "GitLab does not receive individual usage data or know whether you use the service. Conversations are confidential, subject to legally required safety exceptions."
+
+[[question]]
+ask = "After parental leave, can I ease back into work for a few weeks, and do I need the leave team's approval?"
+type = "simple"
+source = ["Leave Types > GitLab Parental Leave > Returning to Work at 50% Capacity"]
+answer = "Yes. Discuss this with your manager before starting leave or a few weeks before returning, and agree a schedule that works for you and your team. The standard guideline is two to four weeks at 50% capacity, adjustable to individual needs. The percentage is flexible and can refer to workload rather than hours. No Absence Management review or approval is required, and the program is not tracked in Workday."
+
+[[question]]
+ask = "I need to correct my Workday PTO entry for time off I took two months ago. How do I fix it?"
+type = "simple"
+source = ["Time Away Philosophy > Workday: Single Source of Truth for Absence > Editing Time Off Entries", "Time Off Types > Flexible Paid Time Off (PTO) > How to Enter PTO in Workday"]
+answer = "Submit a request to People Connect through Compass. You can only edit entries yourself up to 30 days in the past."
+
+[[question]]
+ask = "Can I use just half a day from my public holiday balance?"
+type = "simple"
+source = ["Time Off Types > Public Holiday > Frequently Asked Public Holiday Questions"]
+answer = "No. Public holidays must be taken as whole days."
+
+[[question]]
+ask = "I work for GitLab France S.A.S. My baby was born in March 2026, and I've exhausted my statutory maternity leave. Under Additional Birth Leave, how much leave can I take from July 2026, by when, and what would it pay?"
+type = "country"
+source = ["GitLab France S.A.S. > Growing Family Leaves > Additional Birth Leave (congé supplémentaire de naissance) > Leave Entitlement"]
+answer = "Up to two months, together or in two blocks of at least one month, used by March 31, 2027. Social security pays 70% of net reference salary for month one and 60% for month two, capped at EUR 4,005 monthly in 2026. Unused leave cannot be transferred to the other parent."
+
+[[question]]
+ask = "I'm getting IVF treatment in Korea. How many days can I take off for it, and are they paid?"
+type = "country"
+source = ["GitLab Korea Limited Benefits > Growing Family Leaves > Fertility Treatment Leave > Leave Entitlement"]
+answer = "Up to six days per year: the first two paid and the remaining four unpaid. Give advance notice when possible; medical documentation may be required."
+
+[[question]]
+ask = "I work in New Zealand. Can I get paid time off to help my child after domestic violence if they only live with me part of the time?"
+type = "country"
+source = ["GitLab PTY Ltd. Benefits - New Zealand > **Time Away & Leave Policies** > **Additional Leave Types** > Family Violence Leave"]
+answer = "Yes, after six months of continuous employment: 10 paid days, including to support a child who lives with you some of the time. The leave runs concurrently with GitLab PTO. Notify leaves@gitlab.com and record it as Out Sick in Workday."
+
+[[question]]
+ask = "I'm in Singapore and my specialist isn't on the insurer's list. What do I need to send with my claim?"
+type = "country"
+source = ["GitLab Singapore Pte Ltd > Health & Wellbeing > Medical Insurance > How to Access Specialist Care"]
+answer = "Get a memo from the specialist with the diagnosis and submit it with your claim through the IHP portal."
+
+[[question]]
+ask = "Who is GitLab's Principal Compensation Partner?"
+type = "table"
+source = ["GitLab's Guide to Total Rewards > Meet the Total Rewards Team"]
+answer = "Maria Dean."
+
+[[question]]
+ask = "I'm nominating someone for a discretionary bonus because they delivered useful improvements bit by bit instead of waiting until everything was perfect. Which company value fits that?"
+type = "table"
+source = ["Incentives at GitLab > Discretionary Bonuses > Discretionary Bonuses for Individuals > What Qualifies > Examples by Value", "Incentives at GitLab > GitLab Awards Program > The Values Awards > Values Award Descriptions > Iteration Award"]
+answer = "Iteration."
+
+[[question]]
+ask = "If I qualify for extended leave to care for someone, what's the shortest block I can take in South Korea compared with Ireland?"
+type = "multi-page"
+source = ["GitLab Korea Limited Benefits > Growing Family Leaves > Family Care Leave > Leave Entitlement", "GitLab Ireland Ltd > Growing Family Leaves > Carer's Leave > Leave Entitlement"]
+answer = "South Korea: at least 30 days at a time for extended family care leave. Ireland: at least 13 weeks for carer's leave to provide full-time care for a qualifying person."
+
+[[question]]
+ask = "When claiming computer glasses in the Netherlands versus Ireland, what should I send to Total Rewards, and what do I do before submitting the Navan claim?"
+type = "multi-page"
+source = ["GitLab BV (Netherlands) Benefits > Health & Wellbeing > Vision Reimbursement > How to Access", "GitLab Ireland Ltd > Health & Wellbeing > Eye Care > How to Claim"]
+answer = "Netherlands: email your prescription and eye test invoice to total-rewards@gitlab.com and get approval before claiming through Navan. Ireland: claim eligible costs through VHI first, then submit remaining receipts through Navan and email your prescription to total-rewards@gitlab.com."
+
+[[question]]
+ask = "If I contribute 6% of my earnings to GitLab's US 401(k), is the employer contribution as large a percentage of pay as the employer pension contribution in Denmark?"
+type = "multi-page"
+source = ["GitLab Inc (US) Benefits > Financial Security: Security You Can Count On > 401(k) Plan with Company Match", "Global Expansion > Denmark 🇩🇰 > Denmark Pension"]
+answer = "No. In the US, GitLab matches 50% of contributions on the first 6% of earnings: 3% of earnings before applying the USD 1,500 annual employer-match cap. In Denmark, the employer contributes 8% of monthly base salary and the employee contributes 4%; the pension contributions include retirement savings, insurance, and administration fees."
+
+[[question]]
+ask = "Will GitLab reimburse my dog's boarding fees while I'm away on a work trip?"
+type = "unanswerable"
+source = []
+answer = "The handbook pages don't say."
+
+[[question]]
+ask = "How much can I claim for renewing my passport so I can travel for work?"
+type = "unanswerable"
+source = []
+answer = "The handbook pages don't say."
