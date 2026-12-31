@@ -17,7 +17,7 @@ answer = "Yes. Discuss this with your manager before starting leave or a few wee
 ask = "I need to correct my Workday PTO entry for time off I took two months ago. How do I fix it?"
 type = "simple"
 source = ["Time Away Philosophy > Workday: Single Source of Truth for Absence > Editing Time Off Entries", "Time Off Types > Flexible Paid Time Off (PTO) > How to Enter PTO in Workday"]
-answer = "Submit a request to People Connect through Compass. You can only edit entries yourself up to 30 days in the past."
+answer = "Submit a request to People Connect through Compass. You can only edit entries yourself up to 30 days in the past. Not all requests are approved."
 
 [[question]]
 ask = "Can I use just half a day from my public holiday balance?"
