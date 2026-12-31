@@ -9,6 +9,7 @@ from pgvector.psycopg import register_vector
 from sentence_transformers import SentenceTransformer
 
 from chunking import chunk_page
+from countries import countries_in
 
 ROOT = Path(__file__).resolve().parent
 MODEL = "BAAI/bge-small-en-v1.5"
@@ -28,8 +29,8 @@ def load_model():
 
 
 def fingerprint(page):
-    # Includes the chunking code and model name, so changing either one re-indexes every page.
-    recipe = (ROOT / "chunking.py").read_bytes() + MODEL.encode()
+    # Includes the code and model that shape the saved chunks, so changing any of them re-indexes every page.
+    recipe = (ROOT / "chunking.py").read_bytes() + (ROOT / "countries.py").read_bytes() + MODEL.encode()
     return hashlib.sha256(recipe + page.read_bytes()).hexdigest()
 
 
@@ -47,6 +48,8 @@ def ingest(db, model, folder):
             body text NOT NULL,
             embedding vector(384) NOT NULL
         )""")
+    # Empty means the chunk is company-wide.
+    db.execute("ALTER TABLE page_chunks ADD COLUMN IF NOT EXISTS countries text[] NOT NULL DEFAULT '{}'")
 
     saved = dict(db.execute("SELECT path, hash FROM pages").fetchall())
     removed = saved.keys() - pages.keys()
@@ -66,8 +69,8 @@ def ingest(db, model, folder):
             db.execute("INSERT INTO pages VALUES (%s, %s)", (path, page_hash))
             for (title, body), vector in zip(chunks, vectors):
                 db.execute(
-                    "INSERT INTO page_chunks (path, title, body, embedding) VALUES (%s, %s, %s, %s)",
-                    (path, title, body, vector),
+                    "INSERT INTO page_chunks (path, title, body, embedding, countries) VALUES (%s, %s, %s, %s, %s)",
+                    (path, title, body, vector, sorted(countries_in(f"{path} {title}"))),
                 )
         indexed += 1
         print("indexed", path)

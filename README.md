@@ -4,7 +4,7 @@ Ask questions about GitLab's pay, benefits and time-off policies, and get answer
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change will be measured against a fixed set of test questions.
 
-**Status:** stage 2 of 6 is done. Search by meaning works across all 29 pages and finds the right text for 74% of practice questions. Answers are not built yet.
+**Status:** stage 3 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. Answers are not built yet.
 
 ## Progress
 
@@ -13,8 +13,8 @@ I'm building this to learn how retrieval-augmented generation (RAG) works from t
 | 0. Repo | Pinned data download | ✅ Done |
 | 1. Basic search | Chunking, embeddings, Postgres with pgvector | ✅ Done |
 | 2. Test set | 50 questions with known answers, 15 held back until the end | ✅ Done |
-| 3. Better search | Keyword search, reranking, country filter, embedding model comparison | Next |
-| 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | |
+| 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
+| 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | Next |
 | 5. App | Chat page showing sources and retrieved chunks | |
 | 6. Results | Scores, failure analysis and demo | |
 
@@ -34,7 +34,7 @@ flowchart LR
 1. **Chunking** ([chunking.py](chunking.py)): each page is split at its headings and at the titles of its collapsible blocks. Every chunk keeps the path of titles above it, such as `GitLab Ireland Ltd > Health & Wellbeing > Eye Care`, so the country and topic become part of its meaning. Sections longer than the model's 512-token limit are split on line boundaries. Otherwise the model would silently ignore their ends.
 2. **Embedding:** each chunk becomes 384 numbers that represent its meaning. Chunks on similar topics get similar numbers.
 3. **Storage** ([ingest.py](ingest.py)): chunks and their numbers are saved in Postgres. Each page is stored with a hash of its text, so running ingest again only re-indexes pages that changed, and removes the chunks of deleted pages. Changing the chunking code re-indexes everything.
-4. **Search** ([search.py](search.py)): the question is turned into numbers the same way, and Postgres returns the chunks closest to it.
+4. **Search** ([search.py](search.py)): the question is turned into numbers the same way, and Postgres returns the chunks closest to it. If the question names a country, chunks about other countries are skipped ([countries.py](countries.py)).
 
 ### Example
 
@@ -42,9 +42,9 @@ flowchart LR
 $ python search.py "Can I get money for new glasses in Ireland?"
 0.705  GitLab Ireland Ltd > Health & Wellbeing > Eye Care > Coverage & Key Features
 0.676  GitLab Ireland Ltd > Health & Wellbeing > Eye Care > How to Claim
-0.658  GitLab BV (Netherlands) Benefits > Health & Wellbeing > Vision Reimbursement
 0.635  GitLab Ireland Ltd > Commuter Benefits > Bike to Work & Tax Saver Schemes > Important Details
 0.628  GitLab Ireland Ltd > Financial Security > Pension Plan > How to Enroll or Change Your Contributions
+0.626  GitLab Ireland Ltd > Financial Security > Pension Plan > NEW (January 2026) - Pension Auto Enrolment Regulation
 ```
 
 The score is how close in meaning each chunk is to the question, where 1 would be identical. (Each result also prints its source file, left out here.)
@@ -55,7 +55,8 @@ How often the right chunk is in the top 5 results (recall@5) on the practice que
 
 | Version | Simple | Country | Table | Multi-page | Total |
 |---|---|---|---|---|---|
-| Stage 1: search by meaning only | 8 of 11 | 8 of 9 | 4 of 5 | 3 of 6 | **23 of 31 (74%)** |
+| Stage 1: search by meaning only | 8 of 11 | 8 of 9 | 4 of 5 | 3 of 6 | 23 of 31 (74%) |
+| Stage 3: with the country filter | 8 of 11 | 9 of 9 | 5 of 5 | 5 of 6 | **27 of 31 (87%)** |
 
 - A multi-page question only counts if every chunk it needs is in the top 5.
 - Four more practice questions can't be answered from the handbook. They are for stage 4, to test whether the system says "I don't know".
@@ -64,9 +65,31 @@ How often the right chunk is in the top 5 results (recall@5) on the practice que
 
 **How the questions were made:** AI models drafted them from the handbook pages without using the search. Every answer was then checked against its page in a separate AI review, and I checked a sample by hand.
 
+### What I tried in stage 3
+
+Each idea was scored on the same questions, one at a time:
+
+| Search | Found | Kept? |
+|---|---|---|
+| Meaning only | 23 of 31 | |
+| Meaning + keyword search, equal weight | 21 | No |
+| Meaning + keyword search, keywords at 0.25 | 24 | No |
+| Meaning + reranking the top 10 | 24 | No: 2 seconds slower per question on a laptop CPU |
+| **Meaning + country filter** | **27** | **Yes** |
+| Country filter + keyword search at 0.25 | 27 | No: fixed one question, broke another |
+| Country filter + reranking the top 10 | 27 | No: fixed one question, broke another |
+| Country filter + a larger embedding model | 26 | No |
+
+The most common failure was the right topic in the wrong country. "How many weeks of maternity leave do I get in the UK?" returned the Netherlands first and the UK 9th, because embeddings treat countries as similar to each other. Each chunk is now stored with the countries it is about, and a question that names countries skips chunks about other ones. The UK answer is now first.
+
+**Limits:**
+
+- The filter was built after looking at these failures, so 27 may be optimistic. The held-back questions will show whether it is.
+- It only helps when the question names a country.
+
 ### A known failure
 
-For *"How many weeks of maternity leave do I get in the UK?"*, the top results are from the Netherlands, Belgium, Denmark and Singapore. The UK chunk with the answer is 9th. Embeddings treat countries as similar to each other, so the topic outweighs the country. It is now one of the test questions, and stage 3 will try keyword search and a country filter to fix it.
+Three of the four remaining misses use different words from the handbook. "How much extra do I get paid for covering my manager's job?" doesn't find the section on "interim roles". Neither keyword search nor the larger embedding model fixed these.
 
 ## What it uses
 
@@ -115,6 +138,7 @@ Run the tests with `python test_ingest.py` and `python test_score.py`. They leav
 | [fetch_data.sh](fetch_data.sh) | Downloads the 29 handbook pages at a fixed commit |
 | [db.sh](db.sh) | Starts and stops the project's own Postgres |
 | [chunking.py](chunking.py) | Splits a page into chunks |
+| [countries.py](countries.py) | Spots which countries a question or chunk is about |
 | [ingest.py](ingest.py) | Embeds the chunks and saves them, skipping unchanged pages |
 | [search.py](search.py) | Prints the 5 closest chunks for a question |
 | [test_ingest.py](test_ingest.py) | Tests for chunking, re-indexing and search |
@@ -122,4 +146,5 @@ Run the tests with `python test_ingest.py` and `python test_score.py`. They leav
 | [questions_final.toml](questions_final.toml) | 15 held-back questions, scored once at the end |
 | [score.py](score.py) | Scores search against the questions |
 | [test_score.py](test_score.py) | Tests for the scoring rules |
+| [keyword_try.py](keyword_try.py), [hybrid_try.py](hybrid_try.py), [rerank_try.py](rerank_try.py), [embedding_try.py](embedding_try.py) | Stage 3 experiments that were not kept |
 | [stage1.ipynb](stage1.ipynb) | The notebook where stage 1 was built step by step |

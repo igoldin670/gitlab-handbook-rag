@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 
 from chunking import split_long, split_page
+from countries import countries_in
 from ingest import connect, ingest, load_model
 from search import search
 
@@ -43,6 +44,29 @@ def test_split_long():
     assert "\n".join(piece for _, piece in pieces) == body
 
 
+def test_countries():
+    assert countries_in("Leave in Canada or New Zealand") == {"Canada", "New Zealand"}
+    assert countries_in("Can you tell us about leave?") == set()
+    assert countries_in("US leave") == {"US"}
+
+
+def test_country_filter():
+    db, model = connect(), load_model()
+    with tempfile.TemporaryDirectory() as name, db.transaction(force_rollback=True):
+        db.execute("CREATE SCHEMA ingest_test")
+        db.execute("SET LOCAL search_path TO ingest_test, public")
+        for country in ("France", "Japan", "Canada", "Everyone"):
+            (Path(name) / f"{country}.md").write_text(PAGE.replace("Testland", country))
+        ingest(db, model, Path(name))
+
+        def pages(question):
+            return {path for _, path, _, _ in search(db, model, question, top=50)}
+
+        assert pages("Pension in France?") == {"France.md", "Everyone.md"}
+        assert pages("Pension in France or Japan?") == {"France.md", "Japan.md", "Everyone.md"}
+        assert len(pages("How big is my pension?")) == 4
+
+
 def test_ingest():
     db, model = connect(), load_model()
     with tempfile.TemporaryDirectory() as name, db.transaction(force_rollback=True):
@@ -69,5 +93,7 @@ def test_ingest():
 if __name__ == "__main__":
     test_split_page()
     test_split_long()
+    test_countries()
+    test_country_filter()
     test_ingest()
     print("All tests passed")
