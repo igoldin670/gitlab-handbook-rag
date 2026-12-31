@@ -4,7 +4,7 @@ Ask questions about GitLab's pay, benefits and time-off policies, and get answer
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change will be measured against a fixed set of test questions.
 
-**Status:** stage 3 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. Answers are not built yet.
+**Status:** stage 3 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. Answers now work with a small model on my laptop, but are not scored yet.
 
 ## How it works so far
 
@@ -135,9 +135,16 @@ python search.py "Can I get money for new glasses in Ireland?"
 
 The first `ingest.py` run takes about a minute. Later runs skip unchanged pages and finish in a few seconds. Postgres runs from inside the project folder and opens no network port. Stop it with `./db.sh stop`.
 
+To get written answers, install [llama.cpp](https://github.com/ggml-org/llama.cpp) (on Ubuntu: `sudo apt install llama.cpp libggml0-backend-vulkan`). Start the model in one terminal and ask in another. It runs on your own computer, so there is no account or cost per question. The first start downloads 2.7 GB.
+
+```bash
+./model.sh
+python answer.py "How much can I claim for computer glasses in Ireland?"
+```
+
 Score the search with `python score.py`.
 
-Run the tests with `python test_ingest.py` and `python test_score.py`. They leave nothing behind in the database.
+Run the tests with `python test_ingest.py`, `python test_score.py` and `python test_answer.py`. They leave nothing behind in the database.
 
 ## Files
 
@@ -149,6 +156,9 @@ Run the tests with `python test_ingest.py` and `python test_score.py`. They leav
 | [countries.py](countries.py) | Spots which countries a question or chunk is about |
 | [ingest.py](ingest.py) | Embeds the chunks and saves them, skipping unchanged pages |
 | [search.py](search.py) | Prints the 5 closest chunks for a question |
+| [model.sh](model.sh) | Runs the answering model (Qwen3.5 4B) on your computer |
+| [answer.py](answer.py) | Answers a question from the 5 chunks and names its sources |
+| [test_answer.py](test_answer.py) | Tests for the prompt and the source numbers |
 | [test_ingest.py](test_ingest.py) | Tests for chunking, re-indexing and search |
 | [questions.toml](questions.toml) | 35 practice questions with answers and sources |
 | [questions_final.toml](questions_final.toml) | 15 held-back questions, scored once at the end |
