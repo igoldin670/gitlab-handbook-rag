@@ -109,6 +109,16 @@ Better search doesn't always mean better answers. Each version answered all 35 p
 
 Rewriting turns "covering my manager's job" into "temporary manager coverage" and finds the bonus formula, but the small model then makes new mistakes with the extra text.
 
+I also tried two other models that fit in 6 GB of graphics memory, with the same 5 chunks:
+
+| Model | Answers right, of 35 | Seconds per answer |
+|---|---|---|
+| **Qwen3.5 4B (kept)** | 27, 27, 28 | 1.4 |
+| Qwen3.5 9B | 24, 26, 28 | 2.6 |
+| Qwen3.8 4B distill, which thinks before answering | 23 to 28 (two runs, graded nine times in total) | 2.8 |
+
+The same answers can score up to 4 points apart when graded again, so these results only show that neither model is clearly better.
+
 ### A known failure
 
 Three of the four remaining misses use different words from the handbook. "How much extra do I get paid for covering my manager's job?" doesn't find the section on "interim roles". Neither keyword search nor the larger embedding model fixed these. Rewriting the question first fixes this one, but not the other two.
