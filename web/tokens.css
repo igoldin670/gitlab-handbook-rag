@@ -1,0 +1,71 @@
+/* The design system's values. Three layers, like GitLab's Pajamas: raw values, then meanings, then parts of the page.
+   Page styles use the meanings and parts, never the raw values. See DESIGN.md for the reasons. */
+:root {
+  /* 1. Raw values, from https://design.gitlab.com/brand-design/color/ and about.gitlab.com */
+  --white: #ffffff;
+  --charcoal: #171321;
+  --gray-01: #d1d0d3;
+  --gray-02: #a2a1a6;
+  --gray-03: #74717a;
+  --gray-04: #45424d;
+  --gray-05: #2b2838;
+  --orange-01: #fca326;
+  --orange-02: #fc6d26;
+  --purple-01: #a989f5;
+  --pink: #e53c97;
+  --teal-02: #6fdac9;
+
+  /* 2. Meanings */
+  --stage: var(--charcoal);
+  --raised: var(--gray-05);
+  --raised-hover: var(--gray-04);
+  --line: var(--gray-03);
+  --ink: var(--white);
+  --ink-soft: var(--gray-01);
+  --evidence: var(--orange-02);
+  --evidence-hover: var(--orange-01);
+  --on-evidence: var(--charcoal);
+  --action: var(--white);
+  --on-action: var(--charcoal);
+  --paper: var(--white);
+  --on-paper: var(--charcoal);
+  --on-paper-soft: #5f5c66;
+
+  /* The path from a question to its evidence: GitLab's purple, pink and orange gradient */
+  --path-start: var(--purple-01);
+  --path-middle: var(--pink);
+  --path-end: var(--orange-02);
+
+  /* Regions on the map. Orange is never a region: it always means evidence. */
+  --region-company: var(--gray-02);
+  --region-emea: var(--purple-01);
+  --region-americas: var(--pink);
+  --region-asia: var(--teal-02);
+
+  /* Type: sans for the page and the model, serif only for the handbook's own words */
+  --model: "GitLab Sans", Inter, Ubuntu, "Segoe UI", "Noto Sans", sans-serif;
+  --handbook: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", serif;
+  --text-sm: .9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(2.5rem, 4.9vw, 4.5rem);
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .875rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --radius: 3px;
+
+  /* Motion: times and curves from IBM Carbon */
+  --fast: 110ms;
+  --moderate: 240ms;
+  --ease: cubic-bezier(.2, 0, .38, .9);
+  --ease-enter: cubic-bezier(0, 0, .3, 1);
+
+  /* 3. Parts of the page */
+  --cite-fill: var(--evidence);
+  --cite-ink: var(--on-evidence);
+  --source-fill: var(--raised);
+  --source-text-fill: var(--paper);
+}

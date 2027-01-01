@@ -1,10 +1,16 @@
+<img src="web/logo.svg" alt="" width="72" height="72">
+
 # GitLab Handbook RAG
 
 Ask questions about GitLab's pay, benefits and time-off policies, and get answers that cite the page they came from.
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change is measured against a fixed set of test questions.
 
-**Status:** stage 4 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. A small model on my laptop then answers 27 of the 35 practice questions correctly (77%), as graded by a stronger model. Nothing is sent to an online service to answer a question.
+**Status:** stage 5 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. A small model on my laptop then answers 27 of the 35 practice questions correctly (77%), as graded by a stronger model. Nothing is sent to an online service to answer a question.
+
+![The chat page. On the left, an answer with numbered sources. On the right, a 3D map of all 951 handbook chunks, with paths from the question to the 5 chunks the search found.](assets/app.png)
+
+*Each point is one chunk of the handbook, placed by meaning. Colored paths join the question to the 5 chunks the search found. Filled numbers are cited in the answer.*
 
 ## How it works so far
 
@@ -57,8 +63,8 @@ The score is how close in meaning each chunk is to the question, where 1 would b
 | 2. Test set | 50 questions with known answers, 15 held back until the end | ✅ Done |
 | 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
 | 4. Answers | Cited answers and "I don't know" from a model on a laptop, after also testing query rewriting and two other models | ✅ Done |
-| 5. App | Chat page showing sources and retrieved chunks | Next |
-| 6. Results | Scores, failure analysis and demo | |
+| 5. App | Chat page with a 3D map of every chunk, showing what the search found and what the answer cites | ✅ Done |
+| 6. Results | Scores, failure analysis and demo | Next |
 
 ## Results
 
@@ -202,9 +208,15 @@ Start the model in one terminal and ask in another. It runs on your own computer
 python answer.py "How much can I claim for computer glasses in Ireland?"
 ```
 
+For the chat page, keep `./model.sh` running, start the app and open <http://127.0.0.1:8000>. Only your own computer can open it. After running `ingest.py` again, restart the app to redraw its map.
+
+```bash
+python app.py
+```
+
 Score the search with `python score.py`, and the written answers with `python score_answers.py`. The second one needs the model running and the [Codex CLI](https://github.com/openai/codex) signed in, because GPT-6.1 Terra does the grading.
 
-Run the tests with `python test_ingest.py`, `python test_score.py` and `python test_answer.py`. They leave nothing behind in the database.
+Run the tests with `python test_ingest.py`, `python test_score.py`, `python test_answer.py` and `python test_app.py`. They leave nothing behind in the database.
 
 ## Files
 
@@ -218,6 +230,9 @@ Run the tests with `python test_ingest.py`, `python test_score.py` and `python t
 | [search.py](search.py) | Prints the 5 closest chunks for a question |
 | [model.sh](model.sh) | Runs the answering model (Qwen3.5 4B) on your computer |
 | [answer.py](answer.py) | Answers a question from the 5 chunks and names its sources |
+| [app.py](app.py) | The chat page's server: the map, the search and the answer |
+| [web/](web) | The chat page. [DESIGN.md](web/DESIGN.md) explains its design system. The map uses [three.js](https://threejs.org) (MIT license) |
+| [test_app.py](test_app.py) | Tests for the chat page's server |
 | [test_answer.py](test_answer.py) | Tests for the prompt and the source numbers |
 | [test_ingest.py](test_ingest.py) | Tests for chunking, re-indexing and search |
 | [questions.toml](questions.toml) | 35 practice questions with answers and sources |
@@ -230,3 +245,9 @@ Run the tests with `python test_ingest.py`, `python test_score.py` and `python t
 | [rewrite_try.py](rewrite_try.py) | Stage 4 experiment: rewriting the question before searching |
 | [assets/make_visuals.py](assets/make_visuals.py) | Draws the pictures in this README |
 | [stage1.ipynb](stage1.ipynb) | The notebook where stage 1 was built step by step |
+
+## Credits
+
+Unofficial learning project, not affiliated with GitLab Inc. GITLAB is a trademark of GitLab Inc. in the United States and other countries and regions.
+
+The handbook pages come from the [GitLab handbook](https://handbook.gitlab.com). The chat page's 3D map uses [three.js](https://threejs.org).

@@ -25,7 +25,7 @@ def connect():
 
 
 def load_model():
-    return SentenceTransformer(MODEL, device="cpu")
+    return SentenceTransformer(MODEL, device="cpu", cache_folder=str(ROOT / ".models"))
 
 
 def fingerprint(page):
