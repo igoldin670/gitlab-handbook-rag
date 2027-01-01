@@ -1,0 +1,152 @@
+[
+ {
+  "id": 1,
+  "type": "simple",
+  "question": "If I use Modern Health for therapy, will GitLab know?",
+  "correct": "GitLab does not receive individual usage data or know whether you use the service. Conversations are confidential, subject to legally required safety exceptions.",
+  "answer": "GitLab does not receive individual usage data or know if you are using Modern Health services. All conversations with coaches and therapists are confidential, with standard exceptions for safety concerns as required by law [1].",
+  "found": true,
+  "grade": "right",
+  "reason": "It correctly states that GitLab does not receive individual usage data."
+ },
+ {
+  "id": 2,
+  "type": "simple",
+  "question": "After parental leave, can I ease back into work for a few weeks, and do I need the leave team's approval?",
+  "correct": "Yes. Discuss this with your manager before starting leave or a few weeks before returning, and agree a schedule that works for you and your team. The standard guideline is two to four weeks at 50% capacity, adjustable to individual needs. The percentage is flexible and can refer to workload rather than hours. No Absence Management review or approval is required, and the program is not tracked in Workday.",
+  "answer": "Yes, you can ease back into work at 50% capacity for two to four weeks after parental leave [2]. This program does not require the Absence Management team's review or approval [2]. You should discuss the schedule with your manager before starting leave or a few weeks prior to returning [2].",
+  "found": true,
+  "grade": "right",
+  "reason": "It answers both the return-to-work and approval questions correctly."
+ },
+ {
+  "id": 3,
+  "type": "simple",
+  "question": "I need to correct my Workday PTO entry for time off I took two months ago. How do I fix it?",
+  "correct": "Submit a request to People Connect through Compass. You can only edit entries yourself up to 30 days in the past. Not all requests are approved.",
+  "answer": "You can edit your Workday PTO entry because it was made less than 30 days ago. Entries older than 30 days require a submission to the People Connect team via Compass [3].",
+  "found": true,
+  "grade": "wrong",
+  "reason": "It incorrectly says the entry is less than 30 days old and can be edited directly."
+ },
+ {
+  "id": 4,
+  "type": "simple",
+  "question": "Can I use just half a day from my public holiday balance?",
+  "correct": "No. Public holidays must be taken as whole days.",
+  "answer": "No, you cannot take partial public holidays. Public Holidays are listed in Workday with a length of 1 day, and you cannot take partial public holidays [1].",
+  "found": true,
+  "grade": "right",
+  "reason": "It correctly says public holidays cannot be taken as partial days."
+ },
+ {
+  "id": 5,
+  "type": "country",
+  "question": "I work for GitLab France S.A.S. My baby was born in March 2026, and I've exhausted my statutory maternity leave. Under Additional Birth Leave, how much leave can I take from July 2026, by when, and what would it pay?",
+  "correct": "Up to two months, together or in two blocks of at least one month, used by March 31, 2027. Social security pays 70% of net reference salary for month one and 60% for month two, capped at EUR 4,005 monthly in 2026. Unused leave cannot be transferred to the other parent.",
+  "answer": "You can take up to 2 months of Additional Birth Leave, starting from July 2026. This leave must be used by March 31, 2027 [4]. It is paid by the French social security system at a degressive rate: 70% of your net reference salary in the first month and 60% in the second month, capped at EUR 4,005 [4].",
+  "found": true,
+  "grade": "right",
+  "reason": "It gives the correct duration, deadline, and payment rates and cap."
+ },
+ {
+  "id": 6,
+  "type": "country",
+  "question": "I'm getting IVF treatment in Korea. How many days can I take off for it, and are they paid?",
+  "correct": "Up to six days per year: the first two paid and the remaining four unpaid. Give advance notice when possible; medical documentation may be required.",
+  "answer": "In Korea, you can take up to six days per year for IVF treatment [1]. The first two days are paid, but the remaining days are unpaid [2].",
+  "found": true,
+  "grade": "right",
+  "reason": "It correctly gives the six-day allowance and paid and unpaid portions."
+ },
+ {
+  "id": 7,
+  "type": "country",
+  "question": "I work in New Zealand. Can I get paid time off to help my child after domestic violence if they only live with me part of the time?",
+  "correct": "Yes, after six months of continuous employment: 10 paid days, including to support a child who lives with you some of the time. The leave runs concurrently with GitLab PTO. Notify leaves@gitlab.com and record it as Out Sick in Workday.",
+  "answer": "Yes, you can get paid time off. Team members employed for six months are entitled to 10 days of paid Family Violence Leave if they support a child who has experienced domestic violence, even if the child only lives with them part of the time [1]. This leave runs concurrently with GitLab PTO and must be designated as `Out Sick` in Workday [1].",
+  "found": true,
+  "grade": "right",
+  "reason": "It correctly answers eligibility, the part-time living arrangement, and the paid allowance."
+ },
+ {
+  "id": 8,
+  "type": "country",
+  "question": "I'm in Singapore and my specialist isn't on the insurer's list. What do I need to send with my claim?",
+  "correct": "Get a memo from the specialist with the diagnosis and submit it with your claim through the IHP portal.",
+  "answer": "If your specialist is not on the insurer's list in Singapore, you must obtain a specialist memo with your diagnosis. You then need to submit this memo along with your claim through the IHP portal [1].",
+  "found": true,
+  "grade": "right",
+  "reason": "It correctly identifies the specialist memo and how to submit it."
+ },
+ {
+  "id": 9,
+  "type": "table",
+  "question": "Who is GitLab's Principal Compensation Partner?",
+  "correct": "Maria Dean.",
+  "answer": "GitLab's Principal Compensation Partner is Compass. [3]",
+  "found": false,
+  "grade": "wrong",
+  "reason": "It names Compass instead of Maria Dean."
+ },
+ {
+  "id": 10,
+  "type": "table",
+  "question": "I'm nominating someone for a discretionary bonus because they delivered useful improvements bit by bit instead of waiting until everything was perfect. Which company value fits that?",
+  "correct": "Iteration.",
+  "answer": "The value that fits delivering useful improvements incrementally is **Iteration**.\n\nDiscretionary bonuses reward work that goes beyond normal role expectations while exemplifying GitLab's CREDIT values, including Iteration [3]. The nomination process requires demonstrating specific CREDIT values with concrete examples and measurable impact [1].",
+  "found": false,
+  "grade": "right",
+  "reason": "It correctly identifies Iteration."
+ },
+ {
+  "id": 11,
+  "type": "multi-page",
+  "question": "If I qualify for extended leave to care for someone, what's the shortest block I can take in South Korea compared with Ireland?",
+  "correct": "South Korea: at least 30 days at a time for extended family care leave. Ireland: at least 13 weeks for carer's leave to provide full-time care for a qualifying person.",
+  "answer": "In South Korea, the shortest block for extended family care leave is **30 days** [1]. In Ireland, the minimum block for Carer's Leave is **13 weeks** [5]. Therefore, the shortest block in South Korea is significantly shorter than in Ireland.",
+  "found": true,
+  "grade": "right",
+  "reason": "It correctly gives the minimum blocks for both countries."
+ },
+ {
+  "id": 12,
+  "type": "multi-page",
+  "question": "When claiming computer glasses in the Netherlands versus Ireland, what should I send to Total Rewards, and what do I do before submitting the Navan claim?",
+  "correct": "Netherlands: email your prescription and eye test invoice to total-rewards@gitlab.com and get approval before claiming through Navan. Ireland: claim eligible costs through VHI first, then submit remaining receipts through Navan and email your prescription to total-rewards@gitlab.com.",
+  "answer": "In the Netherlands, send your prescription and eye test invoice to total-rewards@gitlab.com for approval before submitting the Navan claim [3]. In Ireland, submit eligible costs through VHI first, then send remaining receipts and the prescription to total-rewards@gitlab.com [1].",
+  "found": true,
+  "grade": "wrong",
+  "reason": "It says to email the remaining Irish receipts instead of submitting them through Navan."
+ },
+ {
+  "id": 13,
+  "type": "multi-page",
+  "question": "If I contribute 6% of my earnings to GitLab's US 401(k), is the employer contribution as large a percentage of pay as the employer pension contribution in Denmark?",
+  "correct": "No. In the US, GitLab matches 50% of contributions on the first 6% of earnings: 3% of earnings before applying the USD 1,500 annual employer-match cap. In Denmark, the employer contributes 8% of monthly base salary and the employee contributes 4%; the pension contributions include retirement savings, insurance, and administration fees.",
+  "answer": "No, the employer contributions are not the same percentage. In the US, GitLab matches 50% of your first 6% of earnings (up to $1,500 annually) [3]. In Denmark, the employer contributes 8% of your monthly base salary [1]. While both are significant, 8% is a fixed percentage of salary, whereas the US match is capped at $1,500 annually and applies only to the first 6% of earnings.",
+  "found": true,
+  "grade": "right",
+  "reason": "It correctly answers no and gives the relevant US and Danish contribution rates."
+ },
+ {
+  "id": 14,
+  "type": "unanswerable",
+  "question": "Will GitLab reimburse my dog's boarding fees while I'm away on a work trip?",
+  "correct": "The handbook pages don't say.",
+  "answer": "I don't know. The provided sources do not mention reimbursement for pet boarding fees. They only cover travel health reimbursement for medical care [2] and commuter benefits for parking or transit [4].",
+  "found": null,
+  "grade": "right",
+  "reason": "It correctly says the provided sources do not answer the question."
+ },
+ {
+  "id": 15,
+  "type": "unanswerable",
+  "question": "How much can I claim for renewing my passport so I can travel for work?",
+  "correct": "The handbook pages don't say.",
+  "answer": "I don't know. The provided sources do not contain information about claiming funds for passport renewal. They only cover bike-to-work schemes, pension eligibility, and emergency travel assistance for specific countries.",
+  "found": null,
+  "grade": "right",
+  "reason": "It correctly says the provided sources do not answer the question."
+ }
+]

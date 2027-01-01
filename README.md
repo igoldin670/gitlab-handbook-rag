@@ -6,13 +6,13 @@ Ask questions about GitLab's pay, benefits and time-off policies, and get answer
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change is measured against a fixed set of test questions.
 
-**Status:** stage 5 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. A small model on my laptop then answers 27 of the 35 practice questions correctly (77%), as graded by a stronger model. Nothing is sent to an online service to answer a question.
+**Result:** on 15 questions held back until the end, a small model on my laptop answered **12 correctly (80%)**, as graded by a stronger model. Search found the right text for 11 of the 13 that the handbook can answer. Nothing is sent to an online service to answer a question. [See the final exam and its 3 mistakes](#final-exam).
 
 ![The chat page. On the left, an answer with numbered sources. On the right, a 3D map of all 951 handbook chunks, with paths from the question to the 5 chunks the search found.](assets/app.png)
 
 *Each point is one chunk of the handbook, placed by meaning. Colored paths join the question to the 5 chunks the search found. Filled numbers are cited in the answer.*
 
-## How it works so far
+## How it works
 
 RAG means **finding the right text first, then giving it to a language model to answer from**. Here is what happens to one real question:
 
@@ -64,9 +64,39 @@ The score is how close in meaning each chunk is to the question, where 1 would b
 | 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
 | 4. Answers | Cited answers and "I don't know" from a model on a laptop, after also testing query rewriting and two other models | ✅ Done |
 | 5. App | Chat page with a 3D map of every chunk, showing what the search found and what the answer cites | ✅ Done |
-| 6. Results | Scores, failure analysis and demo | Next |
+| 6. Results | Final exam and failure analysis (done), automated test runs and demo video (next) | In progress |
 
 ## Results
+
+### Final exam
+
+I improved the system using 35 practice questions, so those scores could be flattering. Another 15 questions were set aside and scored once, after every choice was made:
+
+| | Practice questions | Final exam |
+|---|---|---|
+| Search found the right text | 27 of 31 (87%) | **11 of 13 (85%)** |
+| Answer was right | 27 of 35 (77%) | **12 of 15 (80%)** |
+
+- **The scores held up on new questions.** But 15 is a small test: the true share of right answers could plausibly be anywhere from 55% to 93% (95% Wilson interval).
+- **Both questions that the handbook can't answer** got an "I don't know".
+- **The grades were checked.** GPT-6.1 Terra graded the answers, and a second AI review of all 15 agreed with every grade. Every answer is in [answers_final.json](answers_final.json).
+
+The 3 wrong answers:
+
+| Question | What went wrong | Kind of failure |
+|---|---|---|
+| How do I correct a time-off entry from two months ago? | The 30-day limit for editing was in the text, but the model said two months ago was less than 30 days. | Answer: wrong reasoning |
+| For computer glasses in the Netherlands and Ireland, what do I send to Total Rewards, and what comes before the Navan claim? | Both pages were found. The model said to email the Irish receipts, which should go through Navan. | Answer: mixed up two steps |
+| Who is GitLab's Principal Compensation Partner? | The right chunk ranked 38th. The model answered "Compass", which is where to send compensation questions, not a person. | Search, and then no "I don't know" |
+
+The third is the most serious, because the model made up an answer when the text wasn't there. Search probably missed it because the name sits in a table of 10 people with different jobs. All 10 share one set of numbers, so no single job stands out.
+
+One right answer was partly luck. Search missed the chunk that explains which company value fits a bonus, but another chunk listed the values and the model picked the right one.
+
+I haven't changed the system to fix these. Doing that and scoring the same 15 again would turn them into practice questions. With a fresh set of questions, I would first try:
+
+1. **Splitting tables into rows**, so each person or job gets its own numbers.
+2. **Checking each answer against its sources** before showing it, and replacing unsupported ones with "I don't know".
 
 ### Search
 
@@ -79,7 +109,6 @@ How often the right chunk is in the top 5 results (recall@5) on the practice que
 
 - A multi-page question only counts if every chunk it needs is in the top 5.
 - Four more practice questions can't be answered from the handbook. They test whether the system says "I don't know".
-- 15 questions are held back in `questions_final.toml` and will be scored once, at the end. They show whether improvements work on questions the search was never adjusted for.
 - With 31 questions, each one is worth about 3 points, so small differences between versions may be chance.
 
 **How the questions were made:** AI models drafted them from the handbook pages without using the search. Every answer was then checked against its page in a separate AI review, and I checked a sample by hand.
@@ -124,7 +153,7 @@ The most common failure was the right topic in the wrong country. "How many week
 
 **Limits:**
 
-- The filter was built after looking at these failures, so 27 may be optimistic. The held-back questions will show whether it is.
+- The filter was built after looking at these failures, so 27 could have been optimistic. The final exam came out close to it (85% against 87%), including 4 of 4 country questions.
 - It only helps when the question names a country.
 
 ### What I tried in stage 4
@@ -153,9 +182,9 @@ These results only show that neither model is clearly better. I had also planned
 
 These experiments ran on an older llama.cpp (build 8681). The kept version scored 27 again on 1.3.0.
 
-### A known failure
+### A known search failure
 
-Three of the four remaining misses use different words from the handbook. "How much extra do I get paid for covering my manager's job?" doesn't find the section on "interim roles". Neither keyword search nor the larger embedding model fixed these. Rewriting the question first fixes this one, but not the other two.
+Three of the four remaining practice misses use different words from the handbook. "How much extra do I get paid for covering my manager's job?" doesn't find the section on "interim roles". Neither keyword search nor the larger embedding model fixed these. Rewriting the question first fixes this one, but not the other two.
 
 ## What it uses
 
@@ -236,10 +265,11 @@ Run the tests with `python test_ingest.py`, `python test_score.py`, `python test
 | [test_answer.py](test_answer.py) | Tests for the prompt and the source numbers |
 | [test_ingest.py](test_ingest.py) | Tests for chunking, re-indexing and search |
 | [questions.toml](questions.toml) | 35 practice questions with answers and sources |
-| [questions_final.toml](questions_final.toml) | 15 held-back questions, scored once at the end |
+| [questions_final.toml](questions_final.toml) | The 15 final exam questions, scored once at the end |
 | [score.py](score.py) | Scores search against the questions |
 | [score_answers.py](score_answers.py) | Scores the written answers, using a stronger model as the grader |
-| [answers.json](answers.json) | Every answer and grade from the latest run |
+| [answers.json](answers.json) | Every practice answer and grade from the latest run |
+| [answers_final.json](answers_final.json) | Every final exam answer and grade |
 | [test_score.py](test_score.py) | Tests for the scoring rules |
 | [keyword_try.py](keyword_try.py), [hybrid_try.py](hybrid_try.py), [rerank_try.py](rerank_try.py), [embedding_try.py](embedding_try.py) | Stage 3 experiments that were not kept |
 | [rewrite_try.py](rewrite_try.py) | Stage 4 experiment: rewriting the question before searching |
