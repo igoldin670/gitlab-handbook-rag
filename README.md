@@ -2,6 +2,8 @@
 
 # GitLab Handbook RAG
 
+[![Tests](https://github.com/igoldin670/gitlab-handbook-rag/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/igoldin670/gitlab-handbook-rag/actions/workflows/tests.yml)
+
 Ask questions about GitLab's pay, benefits and time-off policies, and get answers that cite the page they came from.
 
 I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change is measured against a fixed set of test questions.
@@ -64,7 +66,7 @@ The score is how close in meaning each chunk is to the question, where 1 would b
 | 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
 | 4. Answers | Cited answers and "I don't know" from a model on a laptop, after also testing query rewriting and two other models | ✅ Done |
 | 5. App | Chat page with a 3D map of every chunk, showing what the search found and what the answer cites | ✅ Done |
-| 6. Results | Final exam and failure analysis (done), automated test runs and demo video (next) | In progress |
+| 6. Results | Final exam, failure analysis and automated test runs (done), demo video (next) | In progress |
 
 ## Results
 
@@ -245,7 +247,7 @@ python app.py
 
 Score the search with `python score.py`, and the written answers with `python score_answers.py`. The second one needs the model running and the [Codex CLI](https://github.com/openai/codex) signed in, because GPT-6.1 Terra does the grading.
 
-Run the tests with `python test_ingest.py`, `python test_score.py`, `python test_answer.py` and `python test_app.py`. They leave nothing behind in the database.
+Run the tests with `python test_ingest.py`, `python test_score.py`, `python test_answer.py` and `python test_app.py`. They leave nothing behind in the database. GitHub also runs them on a clean computer for every pull request and every change to `main`, after installing the project with the steps above ([tests.yml](.github/workflows/tests.yml)).
 
 ## Files
 
