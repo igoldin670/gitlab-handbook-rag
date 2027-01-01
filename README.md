@@ -14,6 +14,10 @@ I'm building this to learn how retrieval-augmented generation (RAG) works from t
 
 *Each point is one chunk of the handbook, placed by meaning. Colored paths join the question to the 5 chunks the search found. Filled numbers are cited in the answer.*
 
+**Demo (46 seconds, no sound):**
+
+https://github.com/user-attachments/assets/a773683e-94bc-41fd-ab9f-35ce3eb7654b
+
 ## How it works
 
 RAG means **finding the right text first, then giving it to a language model to answer from**. Here is what happens to one real question:
@@ -66,7 +70,7 @@ The score is how close in meaning each chunk is to the question, where 1 would b
 | 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
 | 4. Answers | Cited answers and "I don't know" from a model on a laptop, after also testing query rewriting and two other models | ✅ Done |
 | 5. App | Chat page with a 3D map of every chunk, showing what the search found and what the answer cites | ✅ Done |
-| 6. Results | Final exam, failure analysis and automated test runs (done), demo video (next) | In progress |
+| 6. Results | Final exam, failure analysis, automated test runs and demo video | ✅ Done |
 
 ## Results
 
