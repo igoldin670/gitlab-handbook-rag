@@ -1,0 +1,47 @@
+# Installs the project on a clean computer by following the README, then runs every test.
+# The written answers aren't scored here: that needs the 2.7 GB model and a signed-in grader.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      # GitHub's computers don't come with conda.
+      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: latest
+          activate-environment: ""
+
+      - name: Install
+        run: |
+          conda env create -p ./.venv -f environment.yml
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Start the database
+        run: ./db.sh start
+
+      - name: Test the scoring rules
+        run: python test_score.py
+      - name: Test the prompt and source numbers
+        run: python test_answer.py
+      - name: Test the chat page's server
+        run: python test_app.py
+      - name: Test chunking, indexing and search
+        run: python test_ingest.py
+
+      - name: Download and index the handbook
+        run: |
+          ./fetch_data.sh
+          python ingest.py
+      - name: Show the search score
+        run: python score.py
