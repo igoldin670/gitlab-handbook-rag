@@ -4,6 +4,7 @@
 # Local environment, database and secrets
 /.venv/
 /.pg/
+/.llama/
 .env
 *.log
 __pycache__/

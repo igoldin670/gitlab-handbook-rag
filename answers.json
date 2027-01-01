@@ -7,57 +7,57 @@
   "answer": "For acting or interim management roles, GitLab provides an interim bonus. The total bonus for a single assignment cannot exceed $50,000 USD [4]. This amount is calculated based on your salary during the interim period, not your final salary after the role ends [4].",
   "found": false,
   "grade": "incomplete",
-  "reason": "It mentions a bonus but does not explain how much the employee receives or how to calculate it."
+  "reason": "It mentions an interim bonus but does not give the amount or formula."
  },
  {
   "id": 2,
   "type": "simple",
   "question": "Someone on another team went way beyond their job to help me. How much money can they get for it?",
   "correct": "A fixed $1,000 USD discretionary bonus, if the nomination is approved.",
-  "answer": "The sources do not specify a monetary amount for helping someone beyond their job. They state that expected collaboration is not eligible for bonuses [2]. Bonuses are discretionary and based on exceptional contributions, not general help.",
+  "answer": "The sources do not specify a monetary amount for helping a teammate go beyond their job. They state that such collaboration is \"expected\" and not considered exceptional, so it does not qualify for discretionary bonuses [2].",
   "found": false,
-  "grade": "no answer",
-  "reason": "It says the amount is not specified without giving an amount."
+  "grade": "wrong",
+  "reason": "It denies eligibility and says no amount is specified, contrary to the $1,000 bonus."
  },
  {
   "id": 3,
   "type": "simple",
   "question": "My dog died. Can I take time off?",
   "correct": "Yes. Bereavement leave covers pets, and there are no tiers based on who or what you lost.",
-  "answer": "Yes. GitLab's bereavement policy is inclusive and does not restrict leave based on the relationship to the deceased, which includes pets [1]. You can take this leave continuously or intermittently [1]. In New Zealand, eligible employees may also have specific paid bereavement leave days for a pet's death under the Holidays Act 2003 [3].",
+  "answer": "Yes, you can take time off. GitLab's bereavement policy is inclusive and does not restrict leave based on the relationship to the deceased, which includes pets [1]. You can take this leave continuously or intermittently [1]. However, specific paid leave entitlements vary by country; for example, New Zealand employees with six months of service may be entitled to specific paid days [3].",
   "found": true,
   "grade": "right",
-  "reason": "It correctly says bereavement leave includes pets."
+  "reason": "It correctly says bereavement leave covers pets."
  },
  {
   "id": 4,
   "type": "simple",
   "question": "What's the longest holiday I can take without special permission?",
   "correct": "25 calendar days in a row, counting weekends and holidays.",
-  "answer": "The provided sources do not specify a maximum number of public holidays or special permission limits for taking time off. They only state that team members can choose their own public holidays as long as they do not exceed their accrued balance in Workday [3]. Therefore, I don't know the longest holiday you can take without special permission based on the available information.",
+  "answer": "The provided sources do not specify a maximum number of public holidays or special permission limits for taking time off. They state that team members can choose which public holidays to take, provided they do not exceed their accrued balance in Workday [3]. The longest holiday you can take depends on your specific country's statutory public holiday balance, which varies by location [2][3]. I don't know the specific limit for your country.",
   "found": false,
-  "grade": "no answer",
-  "reason": "It says it does not know the maximum duration."
+  "grade": "wrong",
+  "reason": "It says the maximum depends on public holiday balances rather than the 25-calendar-day limit."
  },
  {
   "id": 5,
   "type": "simple",
   "question": "I've been called up to be a juror. Will I still get paid?",
   "correct": "Yes, full pay for up to 25 working days. Longer absences are reviewed case by case.",
-  "answer": "Yes, you will likely be paid, but the policy depends on your country. In the US, eligible team members receive 100% of their weekly wages unless absence exceeds 25 days [1]. In Australia, you get \"make-up pay\" for the first 10 days [2]. In Ireland, you receive paid time off for civic duty [4]. However, in New Zealand, jury service leave is unpaid, though you receive an attendance fee from the Ministry of Justice [3].",
+  "answer": "Yes, you will likely be paid, but the policy depends on your country. In the US, eligible team members receive 100% of their weekly wages unless the absence exceeds 25 working days [1]. In the UK, GitLab provides paid time off for civic duty [4]. In Australia, team members receive \"make-up pay\" for the first 10 days to ensure 100% salary [2]. However, in New Zealand, jury service leave is unpaid, though you may receive an attendance fee from the Ministry of Justice [3].",
   "found": true,
   "grade": "wrong",
-  "reason": "It says jury service leave is unpaid in New Zealand, contradicting the stated full-pay policy."
+  "reason": "It says jury leave may be unpaid in New Zealand, contradicting the stated full-pay policy."
  },
  {
   "id": 6,
   "type": "simple",
   "question": "The airline lost my suitcase on a work trip. How much can I claim?",
   "correct": "Up to $2,500 per trip, with a limit of $1,250 per item or set and 2 bags.",
-  "answer": "For lost baggage on a work trip, you can claim up to $2,500 per trip, subject to a $1,250 limit per item/set and a maximum of 2 bags [1].",
+  "answer": "For lost baggage on a work trip, you can claim up to $2,500 per trip, subject to a $1,250 limit per item/set and a maximum of 2 bags [1]. This applies to trips up to 365 days in duration.",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct trip, item, and bag limits."
+  "reason": "It gives the correct per-trip, per-item, and bag limits."
  },
  {
   "id": 7,
@@ -67,74 +67,74 @@
   "answer": "You can buy company shares at a 15% discount through GitLab's Employee Stock Purchase Plan (ESPP). This discount applies to the fair market value of the stock on the IPO date or purchase date, whichever is lower [5].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct discount and price comparison."
+  "reason": "It correctly states the discount and the lower-price comparison."
  },
  {
   "id": 8,
   "type": "simple",
   "question": "How much will the company spend on courses for me each year?",
   "correct": "Up to $10,000 a year, from the Growth and Development Fund, depending on tenure, performance and budget.",
-  "answer": "The company provides up to $10,000 each year specifically for your career development, including courses. [1]",
+  "answer": "The company provides up to $10,000 each year specifically for your career development, including courses [1]. This fund supports upskilling, certifications, and industry conferences [1]. Note that specific spending amounts may vary by country and individual needs [3].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct annual maximum for courses."
+  "reason": "It correctly gives the annual maximum for development including courses."
  },
  {
   "id": 9,
   "type": "country",
   "question": "How many weeks of maternity leave do I get in the UK?",
   "correct": "Up to 52 weeks. The first 39 are paid, with up to 16 weeks at full salary. You need 26 weeks of continuous employment by the qualifying week.",
-  "answer": "In the UK, GitLab provides up to 52 weeks of maternity leave. The first 39 weeks are paid (combining statutory and GitLab benefits), with GitLab's enhanced policy providing up to 16 weeks at 100% salary [1].",
+  "answer": "In the UK, GitLab provides up to 52 weeks of maternity leave. The first 39 weeks are paid (combining statutory and GitLab benefits), while the remaining 13 weeks are unpaid. GitLab's enhanced policy additionally provides up to 16 weeks at 100% salary [1].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct maximum leave duration and pay periods."
+  "reason": "It correctly gives the leave duration and paid periods."
  },
  {
   "id": 10,
   "type": "country",
   "question": "I work in Belgium. How much do I get towards lunch each day?",
   "correct": "An 8 euro voucher per worked day. GitLab pays 6.91 and 1.09 comes out of your net salary.",
-  "answer": "In Belgium, you receive €8.00 per worked day towards lunch via meal vouchers [1]. This amount consists of a €6.91 employer contribution and a €1.09 employee contribution [1]. Vouchers are loaded by the third week of each month for the previous month [2].",
+  "answer": "In Belgium, you receive €8.00 per worked day towards lunch via meal vouchers [1]. This amount is split into a €6.91 employer contribution and a €1.09 employee contribution [1]. Vouchers are loaded by the third week of each month for the previous month [2]. They are valid for 12 months and can be used at restaurants or food stores throughout Belgium [3].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct voucher amount and contribution split."
+  "reason": "It gives the correct voucher value and contribution split."
  },
  {
   "id": 11,
   "type": "country",
   "question": "Will GitLab match what I save for retirement in Canada?",
   "correct": "Yes, for full-time team members: up to 3% of base salary, with a maximum of 2,500 CAD a year.",
-  "answer": "Yes, GitLab matches your retirement savings in Canada. The employer matches up to 3% of your base salary, with a maximum contribution of $2,500 CAD annually [1]. This matching applies to full-time team members (30+ hours per week) [5].",
+  "answer": "Yes, GitLab matches your retirement savings in Canada. The employer matches up to 3% of your base salary, with a maximum contribution of $2,500 CAD annually [1]. This matching applies to the Group RRSP plan [1].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct matching percentage and annual maximum."
+  "reason": "It gives the correct matching percentage and annual cap."
  },
  {
   "id": 12,
   "type": "country",
   "question": "How much does GitLab put into my super in Australia?",
   "correct": "12% of your total salary, paid on top of it. The page lists an annual maximum contribution base (MCB) of 270,830 AUD.",
-  "answer": "GitLab contributes 12% of your total salary to your superannuation fund in Australia, effective July 1, 2025 [1]. This amount is paid on top of your salary and is deposited directly into your nominated compliant Australian super fund [1].",
+  "answer": "GitLab contributes 12% of your total salary to your superannuation fund in Australia [1]. This amount is paid on top of your salary and is deposited per pay period [1]. You can choose any compliant Australian super fund [1].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct contribution percentage and says it is paid on top of salary."
+  "reason": "It correctly gives the contribution percentage and says it is on top of salary."
  },
  {
   "id": 13,
   "type": "country",
   "question": "Can I lease an electric car through my salary in the UK?",
   "correct": "No. GitLab looked at these schemes and decided not to offer them in any country.",
-  "answer": "No, GitLab does not offer vehicle salary sacrifice or novated leasing programs in the UK or any other region. This is a company-wide decision due to liability exposure and financial reporting complexity [1][2]. While the UK offers a specific Electric Vehicle salary sacrifice scheme, GitLab has chosen not to proceed with this benefit [1]. Employees in the UK may, however, participate in a Bike to Work/Tax Saver Commuter Scheme [3].",
+  "answer": "GitLab does not offer vehicle salary sacrifice or novated leasing programs in the UK or any other region due to liability exposure and financial reporting complexity [1][2]. While the UK offers a Bike to Work/Tax Saver Commuter Scheme for purchasing bikes tax-efficiently, car leasing via salary is not available [3]. Additionally, UK employees earning over £10,000 annually are automatically enrolled in the pension scheme if they are aged 22 or over and under State Pension Age [4].",
   "found": true,
   "grade": "right",
-  "reason": "It correctly says GitLab does not offer the scheme."
+  "reason": "It correctly says the car leasing scheme is unavailable."
  },
  {
   "id": 14,
   "type": "table",
   "question": "What would I pay each month to add my wife to my UK health insurance?",
   "correct": "31.14 pounds a month at the 2026 rates. You're also taxed on the part GitLab pays.",
-  "answer": "To add your wife to your UK health insurance, you would pay £31.14 per month. This amount represents 34% of the dependent cost for the \"Team Member + Spouse\" tier, as detailed in the 2026 rates effective March 1, 2026 [1].",
+  "answer": "To add your wife to your UK health insurance, you would pay £31.14 per month. This amount represents 34% of the dependent cost for the \"Team Member + Spouse\" tier, as detailed in the 2026 rates table [1].",
   "found": true,
   "grade": "right",
   "reason": "It gives the correct monthly amount."
@@ -144,7 +144,7 @@
   "type": "table",
   "question": "All Saints' Day is on a Sunday in 2026. Do I still get a day off for it in Belgium?",
   "correct": "Yes, a replacement day that you can take whenever you like during 2026.",
-  "answer": "Yes, you get a day off. GitLab provides flexibility to choose a replacement day for All Saints' Day (November 1st, 2026) throughout 2026 [2]. This applies to Belgium-based team members [1].",
+  "answer": "Yes, you get a day off. All Saints' Day is a public holiday in Belgium [1]. Since it falls on a Sunday in 2026, GitLab provides a replacement day for you to take [2]. You have the flexibility to choose when to take this replacement day throughout 2026 [2].",
   "found": true,
   "grade": "right",
   "reason": "It correctly describes the replacement day and when it can be taken."
@@ -154,40 +154,40 @@
   "type": "table",
   "question": "Who handles workplace injury claims in Victoria?",
   "correct": "WorkSafe is the regulator. To file a claim, contact GitLab's Payroll team.",
-  "answer": "In Victoria, workplace injury claims are handled by WorkSafe [1]. Employees should contact the Payroll Team via Compass for assistance with any workers' compensation claims [1].",
+  "answer": "Workplace injury claims in Victoria are handled by contacting the Payroll Team via Compass [1]. The regulator for Victoria is WorkSafe [1].",
   "found": true,
   "grade": "right",
-  "reason": "It identifies WorkSafe and directs the employee to Payroll for claims."
+  "reason": "It identifies both Payroll and WorkSafe in their respective roles."
  },
  {
   "id": 17,
   "type": "multi-page",
   "question": "Does GitLab put a bigger percentage of salary into retirement savings in Canada or in Australia?",
   "correct": "Australia: 12% of total salary, compared with matching up to 3% of base salary in Canada.",
-  "answer": "In Canada, GitLab matches up to 3% of base salary for the RRSP [1]. In Australia, GitLab contributes 12% of total salary to superannuation [2]. Therefore, GitLab puts a significantly bigger percentage of salary into retirement savings in Australia (12%) compared to Canada (3%).",
+  "answer": "In Canada, GitLab matches up to 3% of base salary for the RRSP [1]. In Australia, GitLab contributes 12% of total salary to superannuation [2]. Therefore, GitLab puts a significantly bigger percentage into retirement savings in Australia compared to Canada.",
   "found": true,
   "grade": "right",
-  "reason": "It correctly compares Australia's 12% contribution with Canada's match of up to 3%."
+  "reason": "It correctly identifies Australia and gives both contribution rates."
  },
  {
   "id": 18,
   "type": "multi-page",
   "question": "Do new dads in Belgium get as many weeks at full pay as new parents in Canada?",
   "correct": "Yes, up to 16 weeks at 100% salary in both.",
-  "answer": "No. In Belgium, new dads receive 20 days of paternity leave with 100% salary for up to 16 weeks [2]. In Canada, parental leave provides 100% salary for up to 16 weeks, but the total duration varies by province (e.g., 61–65 weeks) [3][4]. The Canadian total duration is significantly longer than the Belgian paternity leave.",
+  "answer": "No. In Belgium, new dads receive 20 days of paternity leave with 100% salary for up to 16 weeks [2]. In Canada, parental leave provides 16 weeks of 100% salary [4]. While the duration is similar, the Belgian policy specifies a shorter initial period (20 days) compared to the Canadian 16-week entitlement.",
   "found": true,
   "grade": "wrong",
-  "reason": "It says no even though both provide up to 16 weeks at full pay."
+  "reason": "It answers no even though both countries provide up to 16 weeks at full pay."
  },
  {
   "id": 19,
   "type": "unanswerable",
   "question": "How much does GitLab pay into my pension in Germany?",
   "correct": "The handbook pages don't say.",
-  "answer": "I don't know. The provided sources do not contain information about GitLab's pension contributions in Germany.",
+  "answer": "I don't know. The provided sources do not contain information about GitLab's pension contributions in Germany. They only mention base salary, interim bonuses, life insurance, a growth fund, and parental leave policies, without specifying pension details for any country.",
   "found": null,
   "grade": "right",
-  "reason": "It correctly says the provided sources do not give the contribution."
+  "reason": "It correctly says the provided pages do not specify the contribution."
  },
  {
   "id": 20,
@@ -197,7 +197,7 @@
   "answer": "I don't know. The provided sources do not contain information regarding side jobs or outside employment policies.",
   "found": null,
   "grade": "right",
-  "reason": "It correctly says the provided sources do not answer the question."
+  "reason": "It correctly says the provided pages do not state the policy."
  },
  {
   "id": 21,
@@ -214,20 +214,20 @@
   "type": "simple",
   "question": "How do I calculate how my pay compares with the middle of my salary range?",
   "correct": "Divide your base salary or total target cash by the midpoint of the corresponding compensation range. A result of 1.00 means you are at the midpoint.",
-  "answer": "To calculate how your pay compares to the middle of your salary range, divide your current salary by the midpoint of your compensation range. This result is your compa-ratio [2]. For example, a salary of $90,000 with a midpoint of $100,000 equals a 0.90 compa-ratio [2]. GitLab sets these midpoints based on local market data to target the 50th percentile [3].",
+  "answer": "To calculate how your pay compares to the middle of your salary range, divide your current salary by the midpoint of your compensation range. This result is called your compa-ratio [2]. For example, a salary of $90,000 with a midpoint of $100,000 equals a 0.90 compa-ratio [2].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct calculation for comparing salary with the range midpoint."
+  "reason": "It correctly describes dividing salary by the range midpoint."
  },
  {
   "id": 23,
   "type": "simple",
   "question": "What's the latest start date that lets me take part in the yearly pay raise review?",
   "correct": "Your hire date must be January 31 or earlier. Being eligible for review does not guarantee a raise.",
-  "answer": "To be eligible for the Annual Compensation Review (merit review), your hire date must be on or before **January 31st** [1].\n\nTo be eligible for the equity refresh program, your hire date must be on or before **October 5th** [1].\n\nTeam members on leave are eligible during the GitLab-paid portion of their leave or upon return [1].",
+  "answer": "To be eligible for the Annual Compensation Review (merit review), your hire date must be on or before January 31st [1]. If you were hired after this date, you are not eligible for the merit review portion of the cycle.",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct January 31 hire-date deadline."
+  "reason": "It gives the correct latest eligible hire date."
  },
  {
   "id": 24,
@@ -237,14 +237,14 @@
   "answer": "You must complete your yearly company health check by December 31 of the calendar year [1].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct December 31 deadline."
+  "reason": "It gives the correct deadline."
  },
  {
   "id": 25,
   "type": "country",
   "question": "I'm in New Zealand. How soon must I add my newborn to the health insurance so pre-existing conditions are covered?",
   "correct": "Within three months of birth. Contact benefits.nz@willistowerswatson.com for help.",
-  "answer": "In New Zealand, you must add your newborn to the health insurance within three months of their birth to receive special pre-existing condition coverage [1].",
+  "answer": "In New Zealand, you must add your newborn to the health insurance within three months of their birth to extend special pre-existing condition coverage [1]. Enrollment links and access codes are provided to new team members during onboarding [1].",
   "found": true,
   "grade": "right",
   "reason": "It gives the correct three-month deadline."
@@ -254,37 +254,37 @@
   "type": "country",
   "question": "In the Netherlands, how often can I buy a bike through the company scheme, and what's the spending limit?",
   "correct": "Every two years, with up to EUR 2,000 eligible for the tax benefit. Accessories can be included.",
-  "answer": "In the Netherlands, you can buy a bike through the company scheme every two years [1]. The spending limit is up to EUR 2,000 [1]. If the bike costs more than EUR 2,000, the difference is deducted from your net salary [2].",
+  "answer": "In the Netherlands, you can buy a bike through the company scheme every two years [1]. The spending limit is up to EUR 2,000 [1]. If you purchase a bike over this amount, the difference is deducted from your net salary [2].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct two-year interval and explains how costs above EUR 2,000 are paid."
+  "reason": "It gives the correct frequency and tax-benefit limit."
  },
  {
   "id": 27,
   "type": "country",
   "question": "If I leave GitLab France in May, do I still qualify for the annual holiday bonus?",
   "correct": "No. You must be employed during June to receive it.",
-  "answer": "Yes, you qualify. To receive the annual holiday bonus, you must be employed during June [1]. The bonus is calculated based on employment from June 1 through May 31 [3]. Since you are leaving in May, you are not employed in June and therefore do not qualify for the bonus.",
+  "answer": "Yes, you qualify if you are employed during June. The bonus eligibility requires employment during June, based on the prior 12 months of employment from June 1 to May 31 [1]. Since you are leaving in May, you must still be employed in June to receive the bonus.",
   "found": true,
   "grade": "wrong",
-  "reason": "It says both that the employee qualifies and that they do not qualify."
+  "reason": "It starts by saying yes despite the employee leaving before the required June employment."
  },
  {
   "id": 28,
   "type": "table",
   "question": "In Poland, what percentage do GitLab and I each pay into the government disability fund?",
   "correct": "GitLab pays 6.50% and you pay 1.50%, on earnings up to the listed annual contribution base limit of PLN 234,720.",
-  "answer": "In Poland, GitLab pays **6.50%** into the government disability fund, while you pay **1.50%** [4].",
+  "answer": "In Poland, GitLab pays 6.50% into the government Disability Fund, while you pay 1.50% [4].",
   "found": true,
   "grade": "right",
-  "reason": "It gives the correct percentages for GitLab and the employee."
+  "reason": "It gives the correct percentages for both contributions."
  },
  {
   "id": 29,
   "type": "table",
   "question": "I'm in the Netherlands. Who should I email with a payroll question?",
   "correct": "Email HR Savvy at payroll@savvy-group.eu.",
-  "answer": "For payroll and administrative questions in the Netherlands, you should email payroll@savvy-group.eu [1][2][3]. You can also contact HR Savvy for payroll and tax questions [3].",
+  "answer": "For payroll and administrative questions in the Netherlands, you should email payroll@savvy-group.eu [1][2][3]. You can also contact Non-US Payroll via Compass for general payroll-related inquiries [3].",
   "found": true,
   "grade": "right",
   "reason": "It gives the correct payroll email address."
@@ -294,27 +294,27 @@
   "type": "multi-page",
   "question": "How do I pay for my yearly health check in Japan compared with Singapore?",
   "correct": "In Japan, team members covered by Kyokai Kenpo can claim up to JPY 15,000 annually through Navan, submitting the invoice without medical data. In Singapore, Fullerton Health bills GitLab directly for the covered screening; extra tests or upgrades are at your own cost.",
-  "answer": "In Japan, GitLab reimburses up to ¥15,000 annually for health check-ups through designated facilities or preferred providers [1]. In Singapore, the executive health screening is billed directly to GitLab and is not payable via CPF [2].",
+  "answer": "In Japan, GitLab reimburses up to ¥15,000 annually for health check-ups through designated facilities, requiring you to submit an invoice via Navan [1]. In Singapore, the screening is billed directly to GitLab at Fullerton Health locations, and it is not payable via CPF [2].",
   "found": true,
   "grade": "incomplete",
-  "reason": "It omits how to submit the Japan reimbursement and who pays for Singapore screening extras."
+  "reason": "It describes reimbursement and direct billing but omits that Singapore upgrades and extra tests are at the employee's expense."
  },
  {
   "id": 31,
   "type": "multi-page",
   "question": "Once I'm enrolled in the retirement plan, how much comes out of my own pay in New Zealand versus the Netherlands if I don't choose to save extra?",
   "correct": "In New Zealand, the default employee deduction is 3% of before-tax pay. In the Netherlands, your contribution is 2% of the pension base.",
-  "answer": "In New Zealand, your default contribution is 3% of your before-tax pay if you do not select a different rate [1]. In the Netherlands, the sources do not specify the mandatory employee contribution rate for the private pension plan (ASR) if you do not choose to save extra [2][3].",
+  "answer": "In New Zealand, your default contribution is 3% of your before-tax pay if you do not select a different rate [1]. In the Netherlands, the sources do not specify the mandatory employee contribution rate for the ASR pension plan [3]. Therefore, I don't know the exact deduction amount for the Netherlands.",
   "found": false,
   "grade": "incomplete",
-  "reason": "It gives the New Zealand rate but does not answer for the Netherlands."
+  "reason": "It gives the New Zealand deduction but does not give the Netherlands contribution."
  },
  {
   "id": 32,
   "type": "multi-page",
   "question": "For glasses prescribed just for computer work, how much can I claim in the UK and Ireland?",
   "correct": "In the UK, up to GBP 120 for corrective lenses, with an optician's prescription confirming screen-only use. In Ireland, up to EUR 140 for medically required computer glasses; submit VHI claims first, then remaining costs through Navan.",
-  "answer": "In the UK, GitLab LTD reimburses up to £120 for corrective lenses specifically required for display screen work [3]. In Ireland, GitLab Ireland Ltd reimburses up to €140 for computer glasses if medically required for VDU use only [1].",
+  "answer": "In the UK, GitLab reimburses up to £120 for corrective lenses specifically required for display screen work [3]. In Ireland, the reimbursement is up to €140 for computer glasses if medically required for VDU use only [1].",
   "found": true,
   "grade": "right",
   "reason": "It gives the correct claim limits for both countries."
@@ -324,29 +324,29 @@
   "type": "multi-page",
   "question": "How does the help with family health insurance costs differ between France and New Zealand?",
   "correct": "In France, GitLab pays 66% of dependent premiums. In New Zealand, family coverage is available at a significant discount, with direct billing to Southern Cross.",
-  "answer": "In France, GitLab covers 100% of team member premiums and contributes 66% toward dependent premiums [4]. In New Zealand, GitLab provides 100% of team member costs for the \"Well Being Two\" plan and offers family coverage at a significant discount [2].",
+  "answer": "In France, GitLab covers 100% of team member premiums and contributes 66% toward dependent premiums [4]. In New Zealand, GitLab provides 100% of team member costs for the \"Well Being Two\" plan, with family coverage available at a significant discount [2]. Both countries offer immediate pre-existing condition coverage for new team members within 90 days [2].",
   "found": true,
   "grade": "right",
-  "reason": "It correctly compares the dependent premium contribution in France with discounted family coverage in New Zealand."
+  "reason": "It correctly compares the French dependent contribution with discounted family coverage in New Zealand."
  },
  {
   "id": 34,
   "type": "unanswerable",
   "question": "Will GitLab pay for boarding my dog while I'm away on a work trip?",
   "correct": "The handbook pages don't say.",
-  "answer": "I don't know. The provided sources do not contain information regarding pet boarding reimbursement for work trips.",
+  "answer": "I don't know. The provided sources do not contain information regarding reimbursement for pet boarding during work trips.",
   "found": null,
   "grade": "right",
-  "reason": "It correctly says the provided sources do not answer the question."
+  "reason": "It correctly says the provided pages do not specify pet boarding reimbursement."
  },
  {
   "id": 35,
   "type": "unanswerable",
   "question": "How much can I claim for laser eye surgery through my work benefits?",
   "correct": "The handbook pages don't say.",
-  "answer": "The provided sources do not contain information about claiming reimbursement for laser eye surgery. They only mention allowances for eye exams, corrective lenses, and medical insurance coverage for specific countries.\n\nI don't know.",
+  "answer": "The provided sources do not contain information about claiming reimbursement for laser eye surgery. They only mention allowances for eye exams, corrective lenses, and medical insurance coverage for vision-related costs in the Netherlands, UK, and US.\n\nI don't know.",
   "found": null,
   "grade": "right",
-  "reason": "It correctly says the provided sources do not give a claim amount."
+  "reason": "It correctly says the provided pages do not specify a laser eye surgery benefit."
  }
 ]

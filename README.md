@@ -2,9 +2,9 @@
 
 Ask questions about GitLab's pay, benefits and time-off policies, and get answers that cite the page they came from.
 
-I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change will be measured against a fixed set of test questions.
+I'm building this to learn how retrieval-augmented generation (RAG) works from the inside. Retrieval is written by hand, without a RAG framework, and each change is measured against a fixed set of test questions.
 
-**Status:** stage 3 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. A small model on my laptop then answers 27 of the 35 practice questions correctly (77%), as graded by a stronger model.
+**Status:** stage 4 of 6 is done. Search finds the right text for 87% of practice questions, up from 74%. A small model on my laptop then answers 27 of the 35 practice questions correctly (77%), as graded by a stronger model. Nothing is sent to an online service to answer a question.
 
 ## How it works so far
 
@@ -12,7 +12,7 @@ RAG means **finding the right text first, then giving it to a language model to 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
-  <img src="assets/how-it-works-light.svg" alt="How it works. Once, before anyone asks: read 29 pages, split them into 951 chunks, turn each chunk into 384 numbers, and save them in Postgres. Every time someone asks: turn the question into numbers, keep only chunks about the country it names, and find the 5 closest. Next, in stage 4, Claude will write the answer." width="100%">
+  <img src="assets/how-it-works-light.svg" alt="How it works. Once, before anyone asks: read 29 pages, split them into 951 chunks, turn each chunk into 384 numbers, and save them in Postgres. Every time someone asks: turn the question into numbers, keep only chunks about the country it names, and find the 5 closest. A model on my laptop then reads only those 5 chunks and writes the answer with its source: up to 52 weeks, with the first 39 paid." width="100%">
 </picture>
 
 The numbers in steps 3 and 6 are the real first six for this question and the chunk that answers it. The map in step 8 is a sketch, because the real one has 384 dimensions instead of 2.
@@ -22,7 +22,20 @@ The numbers in steps 3 and 6 are the real first six for this question and the ch
 3. **Storage** ([ingest.py](ingest.py)): chunks and their numbers are saved in Postgres. Each page is stored with a hash of its text, so running ingest again only re-indexes pages that changed, and removes the chunks of deleted pages. Changing the chunking code re-indexes everything.
 4. **Search** ([search.py](search.py)): the question is turned into numbers the same way, and Postgres returns the chunks closest to it. If the question names a country, chunks about other countries are skipped ([countries.py](countries.py)).
 
+5. **Answer** ([answer.py](answer.py)): the 5 chunks are numbered and sent to a small language model with the question. Its rules are to use only those chunks, cite each fact, never use one country's rule for another, and say "I don't know" if the answer isn't there.
+
 ### Example
+
+```text
+$ python answer.py "How much can I claim for computer glasses in Ireland?"
+
+In Ireland, you can claim up to €140 for computer glasses if they are medically required for VDU use [1]. To claim, submit eligible costs through VHI first, then submit remaining receipts via Navan and email your prescription to total-rewards@gitlab.com [2].
+
+[1] GitLab Ireland Ltd > Health & Wellbeing > Eye Care > Coverage & Key Features
+[2] GitLab Ireland Ltd > Health & Wellbeing > Eye Care > How to Claim
+```
+
+The search on its own shows the chunks and how close they are:
 
 ```text
 $ python search.py "Can I get money for new glasses in Ireland?"
@@ -33,7 +46,7 @@ $ python search.py "Can I get money for new glasses in Ireland?"
 0.626  GitLab Ireland Ltd > Financial Security > Pension Plan > NEW (January 2026) - Pension Auto Enrolment Regulation
 ```
 
-The score is how close in meaning each chunk is to the question, where 1 would be identical. (Each result also prints its source file, left out here.)
+The score is how close in meaning each chunk is to the question, where 1 would be identical. (Both commands also print each source file, left out here.)
 
 ## Progress
 
@@ -43,11 +56,13 @@ The score is how close in meaning each chunk is to the question, where 1 would b
 | 1. Basic search | Chunking, embeddings, Postgres with pgvector | ✅ Done |
 | 2. Test set | 50 questions with known answers, 15 held back until the end | ✅ Done |
 | 3. Better search | Country filter, after also testing keyword search, reranking and a larger embedding model | ✅ Done |
-| 4. Answers | Cited answers and "I don't know", compared with using the whole handbook | Next |
-| 5. App | Chat page showing sources and retrieved chunks | |
+| 4. Answers | Cited answers and "I don't know" from a model on a laptop, after also testing query rewriting and two other models | ✅ Done |
+| 5. App | Chat page showing sources and retrieved chunks | Next |
 | 6. Results | Scores, failure analysis and demo | |
 
 ## Results
+
+### Search
 
 How often the right chunk is in the top 5 results (recall@5) on the practice questions:
 
@@ -57,11 +72,22 @@ How often the right chunk is in the top 5 results (recall@5) on the practice que
 | Stage 3: with the country filter | 8 of 11 | 9 of 9 | 5 of 5 | 5 of 6 | **27 of 31 (87%)** |
 
 - A multi-page question only counts if every chunk it needs is in the top 5.
-- Four more practice questions can't be answered from the handbook. They are for stage 4, to test whether the system says "I don't know".
+- Four more practice questions can't be answered from the handbook. They test whether the system says "I don't know".
 - 15 questions are held back in `questions_final.toml` and will be scored once, at the end. They show whether improvements work on questions the search was never adjusted for.
 - With 31 questions, each one is worth about 3 points, so small differences between versions may be chance.
 
 **How the questions were made:** AI models drafted them from the handbook pages without using the search. Every answer was then checked against its page in a separate AI review, and I checked a sample by hand.
+
+### Answers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stage-4-answers-dark.svg">
+  <img src="assets/stage-4-answers-light.svg" alt="27 of 35 answers are right. When search found the text, 23 of 27 answers were right. When search missed it, 0 of 4 were. All 4 questions that the handbook can't answer got an I don't know." width="100%">
+</picture>
+
+- **The grader is a stronger model** (GPT-6.1 Terra), which compares each answer with the correct one. I graded 5 answers by hand first. It agreed with only 2 of my grades, because it marked answers down for leaving out details nobody asked about. After I rewrote its instructions, it agreed with all 5.
+- **The score moves a little.** Grading the same answers again usually changes it by 1 or 2 questions, and sometimes by up to 4.
+- **The 4 mistakes made with the right text in hand** include saying "Yes, you qualify" and then explaining why you don't. The model commits to a verdict before working it out.
 
 ### What I tried in stage 3
 
@@ -117,7 +143,9 @@ I also tried two other models that fit in 6 GB of graphics memory, with the same
 | Qwen3.5 9B | 24, 26, 28 | 2.6 |
 | Qwen3.8 4B distill, which thinks before answering | 23 to 28 (two runs, graded nine times in total) | 2.8 |
 
-The same answers can score up to 4 points apart when graded again, so these results only show that neither model is clearly better.
+These results only show that neither model is clearly better. I had also planned to compare this with putting the whole handbook in the prompt, but that much text doesn't fit in 6 GB of graphics memory.
+
+These experiments ran on an older llama.cpp (build 8681). The kept version scored 27 again on 1.3.0.
 
 ### A known failure
 
@@ -132,7 +160,8 @@ Three of the four remaining misses use different words from the handbook. "How m
 | Vector database | PostgreSQL 18 + [pgvector](https://github.com/pgvector/pgvector) | A normal database many companies already run, with vector search added |
 | Environment | conda | Installs Python, Postgres and pgvector together, without admin rights |
 | Exploration | Jupyter notebook ([stage1.ipynb](stage1.ipynb)) | Each step was tried here before it became a script |
-| Answers (stage 4) | Claude API | Planned |
+| Answers | [Qwen3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) via [llama.cpp](https://github.com/ggml-org/llama.cpp) 1.3.0 | Free, private, and fits a laptop graphics card with 6 GB |
+| Grading | GPT-6.1 Terra via the Codex CLI | A stronger model from a different company, so it isn't marking its own work |
 
 ## The data
 
@@ -159,7 +188,14 @@ python search.py "Can I get money for new glasses in Ireland?"
 
 The first `ingest.py` run takes about a minute. Later runs skip unchanged pages and finish in a few seconds. Postgres runs from inside the project folder and opens no network port. Stop it with `./db.sh stop`.
 
-To get written answers, install [llama.cpp](https://github.com/ggml-org/llama.cpp) (on Ubuntu: `sudo apt install llama.cpp libggml0-backend-vulkan`). Start the model in one terminal and ask in another. It runs on your own computer, so there is no account or cost per question. The first start downloads 2.7 GB.
+To get written answers, unpack [llama.cpp 1.3.0](https://github.com/ggml-org/llama.cpp/releases/tag/b13865) into `.llama`. This build works on most graphics cards:
+
+```bash
+mkdir -p .llama
+curl -L https://github.com/ggml-org/llama.cpp/releases/download/b13865/llama-b13865-bin-ubuntu-vulkan-x64.tar.gz | tar xz -C .llama --strip-components=1
+```
+
+Start the model in one terminal and ask in another. It runs on your own computer, so there is no account or cost per question. The first start downloads 2.7 GB.
 
 ```bash
 ./model.sh

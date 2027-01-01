@@ -1,5 +1,6 @@
 """Draw the README's pictures, each in a light and a dark version: python assets/make_visuals.py"""
 
+import json
 from html import escape
 from pathlib import Path
 
@@ -59,11 +60,10 @@ def how_it_works(theme, c):
         out.append(path(f"M{x1} {y1} L{x2} {y2}", color, 2.5, 'class="flow"'))
         out.append(path(head, color, 2.5))
 
-    def card(x, y, number, title, caption, color, planned=False):
-        out.append(box(x, y, CW, CH, "none" if planned else c["card"], c["quiet"] if planned else c["line"],
-                       extra='stroke-width="1.5" stroke-dasharray="6 5"' if planned else ""))
+    def card(x, y, number, title, caption, color):
+        out.append(box(x, y, CW, CH, c["card"], c["line"]))
         out.append(dot(x + 21, y + 24, 11, color))
-        out.append(text(x + 21, y + 29, str(number), c["inner"] if planned else "#ffffff", 13, 700, "middle"))
+        out.append(text(x + 21, y + 29, str(number), "#ffffff", 13, 700, "middle"))
         out.append(text(x + 39, y + 29, title, c["ink"], 14, 650))
         for i, line in enumerate(caption):
             out.append(text(x + CW / 2, y + CH - 33 + i * 18, line, c["soft"], 13.5, 400, "middle"))
@@ -109,8 +109,8 @@ def how_it_works(theme, c):
     out.append(text(kx + 24, top + 91, "The handbook", c["soft"]))
     out.append(dot(kx + 7, top + 112, 6, c["orange"]))
     out.append(text(kx + 24, top + 117, "The question", c["soft"]))
-    out.append(box(kx, top + 131, 14, 14, "none", c["soft"], 3, 'stroke-dasharray="3 2.5" stroke-width="1.5"'))
-    out.append(text(kx + 24, top + 143, "Not built yet", c["soft"]))
+    out.append(dot(kx + 7, top + 138, 6, c["good"]))
+    out.append(text(kx + 24, top + 143, "The answer", c["soft"]))
 
     # Lane 2: answer a question
     out.append(text(4, bottom - 16, "EVERY TIME SOMEONE ASKS", c["soft"], 13, 700, extra='letter-spacing=".6"'))
@@ -145,22 +145,22 @@ def how_it_works(theme, c):
         out.append(dot(qx + dx, qy + dy, 5, c["blue"], f'stroke="{c["inner"]}" stroke-width="1.5"'))
     out.append(dot(qx, qy, 6.5, c["orange"], f'stroke="{c["inner"]}" stroke-width="2"'))
 
-    card(xs[4], bottom, 9, "Answer", ["Claude will reply and", "name its sources"], c["soft"], planned=True)
+    card(xs[4], bottom, 9, "Answer", ["A model on my laptop", "reads only those 5"], c["good"])
     x, y = xs[4] + 14, bottom + 50
-    out.append(box(x, y, CW - 28, 104, c["inner"], c["line"], 8, 'stroke-width="1.5"'))
-    for i, w in enumerate((112, 98, 106, 60)):
-        out.append(box(x + 14, y + 16 + i * 13, w, 5, c["quiet"], r=2.5))
-    out.append(box(x + 12, y + 70, 116, 23, c["card"], c["line"], 11.5))
-    out.append(text(x + 70, y + 86, "Stage 4: next", c["ink"], 13, 600, "middle"))
+    out.append(box(x, y, CW - 28, 104, c["good_wash"], c["good"], 8, 'stroke-width="1.5"'))
+    for i, line in enumerate(("Up to 52 weeks.", "The first 39", "are paid.")):
+        out.append(text(x + 70, y + 23 + i * 18.5, line, c["ink"], 13.5, 600 if i == 0 else 400, "middle"))
+    out.append(box(x + 15, y + 71, 110, 23, c["inner"], c["good"], 11.5))
+    out.append(text(x + 70, y + 87, "[1] UK page", c["ink"], 13, 600, "middle"))
 
     for i in range(4):
-        arrow(xs[i] + CW + 4, bottom + CH / 2, xs[i + 1] - 4, bottom + CH / 2, c["orange"] if i < 3 else c["soft"])
+        arrow(xs[i] + CW + 4, bottom + CH / 2, xs[i + 1] - 4, bottom + CH / 2, c["orange"] if i < 3 else c["good"])
     # The saved chunks feed the filter
     y1, mid, x1, x2 = top + CH + 4, top + CH + 26, xs[3] + CW / 2, xs[2] + CW / 2
     out.append(path(f"M{x1} {y1} V{mid - 8} q0 8 -8 8 H{x2 + 8} q-8 0 -8 8 V{bottom - 4}", c["blue"], 2.5, 'class="flow"'))
     out.append(path(f"M{x2 - 5} {bottom - 10} L{x2} {bottom - 4} L{x2 + 5} {bottom - 10}", c["blue"], 2.5))
 
-    save("how-it-works", theme, W, bottom + CH + 6, "How the search works, following one question: how many weeks of maternity leave do I get in the UK?", out)
+    save("how-it-works", theme, W, bottom + CH + 6, "How it works, following one question: how many weeks of maternity leave do I get in the UK?", out)
 
 
 # The first six of the 384 numbers for the UK maternity chunk and the question.
@@ -232,8 +232,36 @@ def scores(theme, c):
     save("stage-3-scores", theme, W, base + 36, "Stage 3 scores: the country filter found 27 of 31, up from 23", out)
 
 
+def answers(theme, c):
+    """One square per practice question, from the latest run of score_answers.py."""
+    W, X, STEP, TOP, SIZE = 960, 200, 46, 66, 18
+    results = json.loads((HERE.parent / "answers.json").read_text())
+    right = sum(r["grade"] == "right" for r in results)
+    rows = [("Search found the text", True), ("Search missed the text", False), ("Not in the handbook", None)]
+    out = [text(4, 22, f"{right} of {len(results)} answers are right, but none when search missed the text", c["ink"], 17, 700),
+           text(4, 45, "Each square is one practice question", c["soft"], 14.5)]
+    for i, (label, found) in enumerate(rows):
+        y = TOP + i * STEP + 8
+        row = sorted((r["grade"] == "right" for r in results if r["found"] is found), reverse=True)
+        out.append(text(X - 12, y + 14, label, c["ink"], 14, 600, "end"))
+        for n, good in enumerate(row):
+            x = X + n * (SIZE + 4)
+            out.append(box(x, y, SIZE, SIZE, c["blue"] if good else "none", c["blue"] if good else c["orange"], 4, 'stroke-width="2"'))
+            if not good:
+                out.append(path(f"M{x + 5.5} {y + 5.5} l7 7 m0 -7 l-7 7", c["orange"], 2))
+        note = f'{sum(row)} of {len(row)}' + (' said "I don\'t know"' if found is None else " right")
+        out.append(text(X + len(row) * (SIZE + 4) + 8, y + 14, note, c["soft"], 14))
+    base = TOP + STEP * len(rows)
+    out.append(box(X, base + 8, 13, 13, c["blue"], r=3))
+    out.append(text(X + 20, base + 19, "Right", c["ink"], 14))
+    out.append(box(X + 76, base + 8, 13, 13, "none", c["orange"], 3, 'stroke-width="2"'))
+    out.append(text(X + 96, base + 19, "Wrong, incomplete or not answered", c["ink"], 14))
+    save("stage-4-answers", theme, W, base + 32, f"Stage 4: {right} of {len(results)} answers are right", out)
+
+
 if __name__ == "__main__":
     for theme, colors in THEMES.items():
         how_it_works(theme, colors)
         before_after(theme, colors)
         scores(theme, colors)
+        answers(theme, colors)
