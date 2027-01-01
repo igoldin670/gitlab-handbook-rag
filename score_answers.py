@@ -3,7 +3,8 @@
 python score_answers.py                         the practice questions
 python score_answers.py questions_final.toml    the final exam, only once at the end
 
-Needs ./model.sh running and a Codex sign-in. Saves every answer and grade in answers.json.
+Needs ./model.sh running and a Codex sign-in. Saves every answer and grade in answers.json,
+or answers_final.json for the final exam.
 """
 
 import json
@@ -67,7 +68,7 @@ def grade(results):
         command += ["--skip-git-repo-check", "--ephemeral", "-C", folder, "--output-schema", schema, "-o", reply, "-"]
         run = subprocess.run(command, input=prompt, text=True, capture_output=True)
         if run.returncode or not reply.exists():
-            sys.exit(f"The grader failed. The answers are saved in answers.json\n{run.stderr[-1000:]}")
+            sys.exit(f"The grader failed. The answers are saved.\n{run.stderr[-1000:]}")
         return json.loads(reply.read_text())["grades"]
 
 
@@ -102,7 +103,7 @@ if __name__ == "__main__":
         })
         print(f"answered {number} of {len(questions)}", end="\r", flush=True)
 
-    output = ROOT / "answers.json"
+    output = ROOT / file.replace("questions", "answers").replace(".toml", ".json")
     output.write_text(json.dumps(results, indent=1, ensure_ascii=False))
     print("\nGrading")
     results = add_grades(results, grade(results))
