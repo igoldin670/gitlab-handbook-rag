@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* The fine dot grid is GitLab's own background texture. */
+html { background: radial-gradient(var(--raised) 1px, transparent 1px) 0 0 / 6px 6px var(--stage); color-scheme: dark; }
+body { margin: 0; color: var(--ink); font: var(--text-md)/1.55 var(--model); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--evidence); outline-offset: 3px; }
+
+/* The map fills the right side and fades out towards the text. */
+#stage { position: fixed; inset: 0 0 0 42%; }
+#map { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(#000 78%, transparent 96%); mask-composite: intersect; }
+#map:active { cursor: grabbing; }
+/* Numbers and the question's name are HTML on top of the 3D scene, so they stay sharp. */
+.mark { position: absolute; top: 0; left: 0; display: grid; min-width: 1.625rem; height: 1.625rem; place-items: center; border: 2px solid var(--evidence); border-radius: var(--radius); background: var(--stage); color: var(--evidence); font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
+.mark.cited { background: var(--cite-fill); color: var(--cite-ink); }
+#you { position: absolute; top: 0; left: 0; margin: 0; font-size: var(--text-sm); font-weight: 700; white-space: nowrap; text-shadow: 0 0 6px var(--stage), 0 0 6px var(--stage); pointer-events: none; }
+#tip { z-index: 1; position: absolute; top: 0; left: 0; max-width: 18rem; margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--paper); color: var(--on-paper); font-size: var(--text-sm); line-height: 1.35; pointer-events: none; }
+#key { position: absolute; right: 0; bottom: 0; left: 0; padding: var(--space-5) var(--space-4) var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; justify-content: flex-end; color: var(--ink-soft); font-size: var(--text-sm); pointer-events: none; }
+#about { flex-basis: 100%; margin: 0; text-align: right; }
+#regions { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; }
+#regions i { display: inline-block; width: .7em; height: .7em; margin-right: .4em; border-radius: 50%; }
+#pause { padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--stage); color: var(--ink); pointer-events: auto; }
+#pause:hover { background: var(--raised-hover); }
+
+#panel { position: relative; width: 46%; max-width: 44rem; min-height: 100vh; padding: clamp(2rem, 11vh, 7rem) 0 var(--space-5) clamp(1.5rem, 4vw, 4rem); pointer-events: none; }
+#panel > * { pointer-events: auto; }
+header img { display: block; width: 4rem; height: 4rem; margin: 0 0 var(--space-4) -.55rem; }
+h1 { margin: 0; font-size: var(--text-xl); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+.intro { max-width: 32rem; margin: var(--space-4) 0 0; color: var(--ink-soft); font-size: 1.1875rem; }
+
+/* While an answer is on its way, GitLab's gradient runs around the box. */
+@property --around { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+form { display: flex; gap: var(--space-2); margin-top: var(--space-5); padding: calc(var(--space-2) - 3px); border: 3px solid transparent; border-radius: var(--radius); background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--paper) border-box; }
+form.busy { outline-color: transparent !important; background: linear-gradient(var(--paper), var(--paper)) padding-box, conic-gradient(from var(--around), var(--path-start), var(--path-middle), var(--path-end), var(--evidence-hover), var(--path-start)) border-box; }
+form:focus-within { outline: 3px solid var(--evidence); outline-offset: 3px; }
+input { flex: 1; min-width: 0; padding: .75rem var(--space-3); border: 0; outline: 0 !important; background: none; color: var(--on-paper); color-scheme: light; font-size: 1.1875rem; }
+input::placeholder { color: var(--on-paper-soft); opacity: 1; }
+form button { padding: .75rem var(--space-4); border: 0; border-radius: var(--radius); background: var(--on-action); color: var(--action); font-weight: 700; transition: background var(--fast) var(--ease); }
+form button:hover { background: var(--raised-hover); }
+form button:disabled { opacity: .6; cursor: wait; }
+.examples { display: grid; gap: var(--space-2); justify-items: start; margin-top: var(--space-4); }
+.examples button { padding: var(--space-1) 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.examples button:hover { text-decoration-color: var(--evidence); }
+#problem { margin: var(--space-4) 0 0; padding: var(--space-3) 1rem; border-radius: var(--radius); background: var(--evidence); color: var(--on-evidence); font-weight: 500; }
+
+/* After the first question the heading shrinks, so the answer fits on the screen. */
+.asked #panel { padding-top: var(--space-4); }
+.asked header { display: flex; gap: var(--space-3); align-items: center; }
+.asked header img { width: 2.25rem; height: 2.25rem; margin: 0 0 0 -.3rem; }
+.asked h1 { font-size: 1.5rem; letter-spacing: -.03em; }
+.asked form { margin-top: var(--space-3); }
+.asked .intro, .asked .examples { display: none; }
+
+#steps { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; color: var(--ink-soft); }
+#steps li { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--space-2); }
+#steps li::before { content: ""; width: .75rem; height: .75rem; margin: .45em 0 0 .25rem; border-radius: 50%; background: var(--ink-soft); }
+#steps strong { color: var(--ink); }
+#steps .busy::before { background: none; box-shadow: inset 0 0 0 2px var(--evidence); }
+
+h2 { margin: var(--space-5) 0 var(--space-3); font-size: var(--text-md); font-weight: 500; color: var(--ink-soft); overflow-wrap: anywhere; }
+#written h2 { margin-top: var(--space-4); }
+#answer { margin: 0; font-size: var(--text-lg); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cite { margin: 0 .1em; padding: 0 .45em; border: 0; border-radius: var(--radius); background: var(--cite-fill); color: var(--cite-ink); font-size: .8em; font-weight: 700; }
+.cite:hover { background: var(--evidence-hover); }
+
+details { margin-bottom: var(--space-2); border-radius: var(--radius); background: var(--source-fill); box-shadow: 0 0 0 0 var(--evidence); interpolate-size: allow-keywords; overflow: clip; transition: box-shadow var(--moderate) var(--ease); }
+details[open] { box-shadow: 0 0 0 2px var(--evidence); }
+details::details-content { height: 0; overflow: clip; transition: height 320ms var(--ease-enter), content-visibility 320ms allow-discrete; }
+details[open]::details-content { height: auto; }
+summary { display: grid; grid-template-columns: 2rem 1fr auto; gap: var(--space-3); align-items: start; padding: var(--space-3) 1rem; border-radius: var(--radius); cursor: pointer; list-style: none; transition: background var(--fast) var(--ease); }
+summary:hover { background: var(--raised-hover); }
+summary:focus-visible { outline-offset: -3px; }
+summary::-webkit-details-marker { display: none; }
+/* Outlined: found. Filled: cited in the answer. The map's markers follow the same rule. */
+summary b { border-radius: var(--radius); box-shadow: inset 0 0 0 2px var(--evidence); color: var(--evidence); line-height: 2rem; text-align: center; transition: background var(--moderate) var(--ease), color var(--moderate) var(--ease); }
+.cited summary b { background: var(--cite-fill); color: var(--cite-ink); }
+summary strong, summary small { display: block; overflow-wrap: anywhere; }
+summary small { color: var(--ink-soft); font-size: var(--text-sm); }
+.text { padding: 1.25rem; background: var(--source-text-fill); color: var(--on-paper); }
+.text p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 1.125rem/1.6 var(--handbook); }
+.text small { display: block; margin-top: var(--space-3); color: var(--on-paper-soft); font-size: var(--text-sm); overflow-wrap: anywhere; }
+
+footer { max-width: 32rem; margin-top: var(--space-5); color: var(--gray-02); font-size: .875rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  form.busy { animation: around 1.6s linear infinite; }
+  #answer > * { animation: word var(--moderate) var(--ease-enter) backwards; animation-delay: calc(min(var(--w), 70) * 14ms); }
+  #answer .cite, .mark.cited, .cited summary b { animation: pop 380ms cubic-bezier(.2, 1.6, .4, 1) backwards; }
+  details[open] summary b { animation: nudge 420ms var(--ease); }
+  details[open] .text { animation: slide 380ms var(--ease-enter); }
+  summary b, .mark { transition: scale var(--fast) var(--ease); }
+  summary:hover b, .mark:hover, .mark.near { scale: 1.15; }
+  #written h2, details, #steps li { animation: arrive var(--moderate) var(--ease-enter) backwards; }
+  details { animation-delay: calc(var(--n) * 70ms); }
+  #steps .busy::before { animation: breathe 1s ease-in-out infinite alternate; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+@keyframes around { to { --around: 360deg; } }
+@keyframes word { from { opacity: 0; filter: blur(4px); } }
+@keyframes pop { from { scale: 0; } }
+@keyframes nudge { 40% { scale: 1.3; } }
+@keyframes slide { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes breathe { to { transform: scale(1.35); } }
+
+@media (max-width: 60rem) {
+  #stage { position: relative; inset: auto; height: 44vh; }
+  #key { padding: var(--space-4) 1.25rem var(--space-2); gap: var(--space-1) var(--space-3); justify-content: space-between; }
+  #about { display: none; }
+  #panel { width: auto; max-width: none; min-height: 0; padding: var(--space-4) 1.25rem var(--space-5) !important; }
+  h1 { font-size: 2.75rem; }
+  form button { padding-inline: 1.125rem; }
+}

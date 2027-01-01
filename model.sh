@@ -6,7 +6,7 @@ export PATH="$PWD/.llama:$PATH"  # A llama.cpp unpacked here is used before the 
 
 # Fixed to one version, so scores don't change when the publisher updates the file.
 model=$(.venv/bin/hf download unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-Q4_K_M.gguf \
-  --revision e87f176479d0855a907a41277aca2f8ee7a09523 --quiet)
+  --revision e87f176479d0855a907a41277aca2f8ee7a09523 --cache-dir .models --quiet)
 
 # Without this, a laptop with two graphics chips splits the model between the fast one and the slow one.
 gpu=$(llama-server --list-devices 2>/dev/null | grep -m1 NVIDIA | cut -d: -f1 | tr -d ' ' || true)

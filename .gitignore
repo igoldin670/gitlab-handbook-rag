@@ -5,6 +5,7 @@
 /.venv/
 /.pg/
 /.llama/
+/.models/
 .env
 *.log
 __pycache__/

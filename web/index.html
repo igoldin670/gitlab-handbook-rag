@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the GitLab handbook</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <div id="marks" aria-hidden="true"></div>
+  <p id="you" aria-hidden="true" hidden>Your question</p>
+  <p id="tip" aria-hidden="true" hidden></p>
+  <div id="key" hidden>
+    <p id="about"></p>
+    <ul id="regions"></ul>
+    <button id="pause" type="button">Pause motion</button>
+  </div>
+</div>
+<div id="panel">
+  <header>
+    <img src="logo.svg" alt="" width="64" height="64">
+    <h1>Ask the GitLab handbook</h1>
+  </header>
+  <p class="intro">Every point is a piece of real policy, placed by what it means. Ask a question and watch where the answer comes from.</p>
+  <form>
+    <input id="question" aria-label="Your question" placeholder="Ask about pay, benefits or time off" maxlength="500" required autofocus>
+    <button>Ask</button>
+  </form>
+  <div class="examples">
+    <button type="button">How much can I claim for computer glasses in Ireland?</button>
+    <button type="button">My dog died. Can I take time off?</button>
+    <button type="button">Will GitLab pay for boarding my dog while I'm away on a work trip?</button>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+  <main id="result" hidden>
+    <ol id="steps" role="status"></ol>
+    <section id="written" hidden>
+      <h2 id="asked"></h2>
+      <p id="answer"></p>
+    </section>
+    <section>
+      <h2>What the search found</h2>
+      <div id="sources"></div>
+    </section>
+  </main>
+  <footer>Unofficial learning project, not affiliated with GitLab Inc. GITLAB is a trademark of GitLab Inc. in the United States and other countries and regions.</footer>
+</div>
+</body>
+</html>
